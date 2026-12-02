@@ -18,9 +18,11 @@ Only the briefs directly in this folder are jobs. An agent finds its brief as `b
 
 Finished rounds are in [`archive/`](archive/), one folder per round. They are history: they show what a part was meant to do, but nobody builds from them any more.
 
-| Round | Briefs |
-|---|---|
-| Sprint 1, round 1 | [navbar](archive/sprint-1-round-1/navbar.md), [tasks](archive/sprint-1-round-1/tasks.md), [calendar](archive/sprint-1-round-1/calendar.md), [input-formatter](archive/sprint-1-round-1/input-formatter.md) |
+The branches of a finished round are deleted and kept as tags named `archive/<round>/<branch>`, so their history is still there: `git log archive/sprint-1-round-1/navbar`.
+
+| Round | Briefs | Branches, now tags |
+|---|---|---|
+| Sprint 1, round 1 | [navbar](archive/sprint-1-round-1/navbar.md), [tasks](archive/sprint-1-round-1/tasks.md), [calendar](archive/sprint-1-round-1/calendar.md), [input-formatter](archive/sprint-1-round-1/input-formatter.md) | `archive/sprint-1-round-1/navbar`, `…/tasks`, `…/calendar`, `…/input-formatter` |
 
 ## Starting a new round (Ben)
 
@@ -35,5 +37,13 @@ Finished rounds are in [`archive/`](archive/), one folder per round. They are hi
    Picture links in an archived brief go three folders up: `../../../docs/wireframe/parts/...`.
 3. Write the new briefs as `briefs/<new branch>.md`, and update the tables here, in `AGENTS.md` ("Find your job") and in the README.
 4. Commit this on `main`, then create the new branches from it, so every branch starts with all briefs and all merged code.
+5. Archive the old branches: check that each is merged into `main`, tag its last commit, then delete it.
+
+   ```sh
+   git merge-base --is-ancestor origin/<branch> main && echo merged
+   git tag -a archive/sprint-S-round-R/<branch> origin/<branch> -m "Archived"
+   git push origin --tags
+   git push origin --delete <branch>
+   ```
 
 A new sprint starts with round 1 again: `sprint-2-round-1`.
