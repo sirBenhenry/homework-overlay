@@ -18,8 +18,17 @@ function problemWith(short: string, full: string, abbreviations: Abbreviation[])
   return null
 }
 
+export interface AbbreviationEditorProps {
+  /**
+   * Set when the editor sits inside a panel that already has a frame and the
+   * heading "Abbreviations", like the group on the Settings page. The editor then
+   * leaves out its own frame and heading.
+   */
+  embedded?: boolean
+}
+
 /** Lists all abbreviations and lets the user add and remove their own. */
-export function AbbreviationEditor() {
+export function AbbreviationEditor({ embedded = false }: AbbreviationEditorProps = {}) {
   const { abbreviations, addAbbreviation, removeAbbreviation } = useAbbreviations()
   const [short, setShort] = useState('')
   const [full, setFull] = useState('')
@@ -39,11 +48,8 @@ export function AbbreviationEditor() {
     setFull('')
   }
 
-  return (
-    <section className={styles.panel} aria-labelledby={`${id}-heading`}>
-      <h2 id={`${id}-heading`} className={styles.heading}>
-        Abbreviations
-      </h2>
+  const content = (
+    <>
 
       <ul className={styles.list}>
         {abbreviations.map((a) => (
@@ -106,6 +112,19 @@ export function AbbreviationEditor() {
           {error}
         </p>
       )}
+    </>
+  )
+
+  if (embedded) {
+    return <div className={styles.embedded}>{content}</div>
+  }
+
+  return (
+    <section className={styles.panel} aria-labelledby={`${id}-heading`}>
+      <h2 id={`${id}-heading`} className={styles.heading}>
+        Abbreviations
+      </h2>
+      {content}
     </section>
   )
 }

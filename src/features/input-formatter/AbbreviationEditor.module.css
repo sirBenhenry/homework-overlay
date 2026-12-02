@@ -11,6 +11,14 @@
   background: var(--color-bg);
 }
 
+/* Inside another panel (Settings page): no frame of its own. */
+.embedded {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
 .heading {
   margin: 0;
   font-size: var(--text-xl);

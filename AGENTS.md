@@ -110,7 +110,7 @@ Which part of it is yours is described in your brief under "Your part of the wir
 ## Commits
 
 - Small commits with one purpose each. Subject line in the imperative, about 70 characters at most: `Add week navigation to the calendar`.
-- Keep the attribution line your tool adds (`Co-Authored-By: ...`).
+- No attribution lines: no `Co-Authored-By: ...` naming an AI or a tool in commits, and no "Generated with ..." line in pull request texts. If your tool adds one by itself, remove it before committing. Commits are made in your human's name only.
 - Before you tell your human that something is finished, run `npm run lint`, `npm test` and `npm run build`, and say what they printed. If you did not run something, say so.
 - Never disable, delete or weaken a test or a check to make it pass.
 

@@ -73,3 +73,11 @@ describe('AbbreviationEditor', () => {
     expect(stored()).toEqual([{ short: 'bio', full: 'Biologie', kind: 'subject' }])
   })
 })
+
+it('leaves out its own frame and heading when embedded', () => {
+  render(<AbbreviationEditor embedded />)
+
+  expect(screen.queryByRole('heading', { name: 'Abbreviations' })).not.toBeInTheDocument()
+  expect(screen.getByText('eng')).toBeInTheDocument()
+  expect(screen.getByRole('button', { name: 'Add' })).toBeInTheDocument()
+})
