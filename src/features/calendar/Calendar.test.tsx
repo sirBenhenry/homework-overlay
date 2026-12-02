@@ -8,7 +8,7 @@ import { Calendar } from './index.ts'
 const TODAY = '2026-09-23'
 
 function task(id: string, title: string, due: string, done = false, subject: string | null = 'Mathe'): Task {
-  return { id, title, subject, due, time: null, notes: '', typed: '', addedAt: '2026-09-20T10:00:00.000Z', done }
+  return { id, title, subject, due, time: null, notes: '', typed: '', addedAt: '2026-09-20T10:00:00.000Z', done, doneAt: done ? '2026-09-21T10:00:00.000Z' : null }
 }
 
 function renderCalendar(tasks: Task[] = SAMPLE_TASKS) {

@@ -33,6 +33,7 @@ it('adds an open task with an ID and the current timestamp', () => {
     id: expect.stringMatching(/\S/),
     addedAt: now,
     done: false,
+    doneAt: null,
   })
   expect(result.current.tasks).toEqual([saved])
 })
@@ -106,4 +107,25 @@ it('updates both consumers when one adds a task', async () => {
 
   expect(entry.result.current.tasks).toEqual([saved])
   expect(calendar.result.current.tasks).toEqual([saved])
+})
+
+it('reads tasks stored before doneAt existed and gives them doneAt null', async () => {
+  const stored = {
+    id: 'old-1',
+    title: 'Exercise 1',
+    subject: 'Englisch',
+    due: '2026-09-21',
+    time: null,
+    notes: '',
+    typed: 'eng ex.1 monday',
+    addedAt: '2026-09-17T08:05:00.000Z',
+    done: false,
+  }
+  localStorage.setItem('homework-overlay.tasks', JSON.stringify([stored]))
+
+  vi.resetModules()
+  const { useTasks: useFreshTasks } = await import('./index')
+  const { result } = renderHook(() => useFreshTasks())
+
+  expect(result.current.tasks).toEqual([{ ...stored, doneAt: null }])
 })

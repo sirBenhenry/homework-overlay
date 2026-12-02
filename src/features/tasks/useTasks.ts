@@ -16,8 +16,17 @@ function isTask(value: unknown): value is Task {
     typeof task.notes === 'string' &&
     typeof task.typed === 'string' &&
     typeof task.addedAt === 'string' &&
-    typeof task.done === 'boolean'
+    typeof task.done === 'boolean' &&
+    (task.doneAt === undefined || task.doneAt === null || typeof task.doneAt === 'string')
   )
+}
+
+/**
+ * Tasks stored before `doneAt` existed do not have it. They get `null`, so the
+ * rest of the app always sees a complete `Task`.
+ */
+function withDoneAt(task: Task): Task {
+  return task.doneAt === undefined ? { ...task, doneAt: null } : task
 }
 
 function readTasks(): Task[] {
@@ -26,7 +35,7 @@ function readTasks(): Task[] {
     if (stored === null) return []
 
     const data: unknown = JSON.parse(stored)
-    return Array.isArray(data) && data.every(isTask) ? data : []
+    return Array.isArray(data) && data.every(isTask) ? data.map(withDoneAt) : []
   } catch {
     // Start with an empty list if storage is inaccessible or the JSON is invalid.
     return []
@@ -49,6 +58,7 @@ function addTask(input: NewTask): Task {
     id: crypto.randomUUID(),
     addedAt: new Date().toISOString(),
     done: false,
+    doneAt: null,
   }
 
   // A new array lets React detect the change in every subscribed component.

@@ -77,9 +77,9 @@ function task(
   due: IsoDate,
   typed: string,
   addedAt: string,
-  done = false,
+  doneAt: string | null = null,
 ): Task {
-  return { id, title, subject, due, time: null, notes: '', typed, addedAt, done }
+  return { id, title, subject, due, time: null, notes: '', typed, addedAt, done: doneAt !== null, doneAt }
 }
 
 /** Five open tasks and two finished ones, as on the wireframe's Tasks screen. */
@@ -89,6 +89,6 @@ export const SAMPLE_TASKS: Task[] = [
   task('t3', 'Read chapter 3', 'Deutsch', '2026-09-28', 'de read ch3 monday', '2026-09-22T11:02:00.000Z'),
   task('t4', 'Vocab test prep', 'Französisch', '2026-09-29', 'fr vocab test tue 29.9', '2026-09-22T08:15:00.000Z'),
   task('t5', 'Project draft', 'Informatik', '2026-10-01', 'inf project draft 1.10', '2026-09-17T13:30:00.000Z'),
-  task('c1', 'Essay outline', 'Deutsch', '2026-09-22', 'de essay outline tue', '2026-09-14T15:20:00.000Z', true),
-  task('c2', 'Exercise 1', 'Englisch', '2026-09-21', 'eng ex.1 monday', '2026-09-17T08:05:00.000Z', true),
+  task('c1', 'Essay outline', 'Deutsch', '2026-09-22', 'de essay outline tue', '2026-09-14T15:20:00.000Z', '2026-09-22T16:30:00.000Z'),
+  task('c2', 'Exercise 1', 'Englisch', '2026-09-21', 'eng ex.1 monday', '2026-09-17T08:05:00.000Z', '2026-09-21T17:10:00.000Z'),
 ]

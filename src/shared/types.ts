@@ -30,6 +30,8 @@ export interface Task {
   addedAt: string
   /** `false` while the task is open. */
   done: boolean
+  /** When the task was marked as done, as an ISO 8601 timestamp. `null` while the task is open. */
+  doneAt: string | null
 }
 
 /**
