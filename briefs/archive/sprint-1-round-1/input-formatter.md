@@ -1,7 +1,7 @@
 # Brief: input-formatter
 
 > [!NOTE]
-> **Archived.** This is the brief from sprint 1. The part is built and merged into `main`, and the branch `input-formatter` has no job any more. It is kept so you can see what this part was meant to do. The current briefs are in [`briefs/`](../../README.md).
+> **Archived.** This is a brief from sprint 1, round 1. The part is built and merged into `main`, and the branch `input-formatter` has no job any more. It is kept so you can see what this part was meant to do. The current briefs are in [`briefs/`](../../README.md).
 
 | | |
 |---|---|

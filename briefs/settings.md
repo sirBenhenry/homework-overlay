@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Sprint | 2 |
+| Sprint | 1, round 2 |
 | Branch | `settings` |
 | Your folder | `src/features/settings/` |
 | Trello card | Einstellungen (3) |
@@ -183,7 +183,7 @@ The component fills the place it is put in (full width and height) and must not 
   />
   ```
 
-- **Later, not on your branch:** making the shortcut and "Start with computer" really work needs the desktop side (`electron/`). That is done after this sprint. Until then the page stores the choice, and nothing else happens. That is expected.
+- **Later, not on your branch:** making the shortcut and "Start with computer" really work needs the desktop side (`electron/`). That comes later. Until then the page stores the choice, and nothing else happens. That is expected.
 
 ## Not part of this
 

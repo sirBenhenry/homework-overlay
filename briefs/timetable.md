@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Sprint | 2 |
+| Sprint | 1, round 2 |
 | Branch | `timetable` |
 | Your folder | `src/features/timetable/` |
 | Trello card | stundenplan hinzufügen (3) |

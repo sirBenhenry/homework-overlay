@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Sprint | 2 |
+| Sprint | 1, round 2 |
 | Branch | `task-status` |
 | Your folder | `src/features/tasks/` |
 | Trello cards | Aufgabe erledigen (S), Aufgaben unerledigen (S) |
@@ -15,7 +15,7 @@ Marking tasks as done and opening them again, and the Tasks page where this happ
 2. `TaskBoard`: the Tasks page of the wireframe, with the list of open and closed tasks on the left and the details of one task on the right.
 3. A small addition to `TaskList`: the `All tasks` link on Home.
 
-Your folder already holds the task storage, the add-task box and the task list from sprint 1. That code is existing code: add to it what this brief asks for, and ask your human before you change anything else in it. Ben places `TaskBoard` into the Tasks page after the merge. Until then you look at it on the preview page.
+Your folder already holds the task storage, the add-task box and the task list from round 1. That code is existing code: add to it what this brief asks for, and ask your human before you change anything else in it. Ben places `TaskBoard` into the Tasks page after the merge. Until then you look at it on the preview page.
 
 ## User stories
 

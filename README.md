@@ -27,9 +27,9 @@
 
 </div>
 
-## Sprint 2
+## Sprint 1, round 2
 
-Three parts, built at the same time. One branch, one folder and one brief each.
+Round 1 is built and merged, so the rest of the sprint backlog is split into a second round. Three parts, built at the same time. One branch, one folder and one brief each.
 
 <table>
   <tr>
@@ -63,7 +63,7 @@ Three parts, built at the same time. One branch, one folder and one brief each.
   </tr>
 </table>
 
-Sprint 1 (frame, tasks, calendar, input formatter) is finished and merged. Its briefs are in the [archive](briefs/README.md#archive).
+Round 1 (frame, tasks, calendar, input formatter) is finished and merged. Its briefs are in the [archive](briefs/README.md#archive).
 
 ## Getting started
 

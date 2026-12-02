@@ -1,8 +1,10 @@
 # Briefs
 
-A brief says what one branch builds in one sprint: the user story, the part of the wireframe, what to deliver, and how it connects to the other parts.
+A brief says what one branch builds: the user story, the part of the wireframe, what to deliver, and how it connects to the other parts.
 
-## Current sprint: sprint 2
+Work comes in **rounds**. A round is a set of parts built at the same time, one branch each. When a round is merged, the next part of the backlog becomes the next round, even inside the same sprint.
+
+## Current round: sprint 1, round 2
 
 | Branch | Brief | Folder | Trello cards |
 |---|---|---|---|
@@ -14,22 +16,24 @@ Only the briefs directly in this folder are jobs. An agent finds its brief as `b
 
 ## Archive
 
-Finished sprints are in [`archive/`](archive/), one folder per sprint. They are history: they show what a part was meant to do, but nobody builds from them any more.
+Finished rounds are in [`archive/`](archive/), one folder per round. They are history: they show what a part was meant to do, but nobody builds from them any more.
 
-| Sprint | Briefs |
+| Round | Briefs |
 |---|---|
-| Sprint 1 | [navbar](archive/sprint-1/navbar.md), [tasks](archive/sprint-1/tasks.md), [calendar](archive/sprint-1/calendar.md), [input-formatter](archive/sprint-1/input-formatter.md) |
+| Sprint 1, round 1 | [navbar](archive/sprint-1-round-1/navbar.md), [tasks](archive/sprint-1-round-1/tasks.md), [calendar](archive/sprint-1-round-1/calendar.md), [input-formatter](archive/sprint-1-round-1/input-formatter.md) |
 
-## Starting a new sprint (Ben)
+## Starting a new round (Ben)
 
-1. Merge every branch of the sprint that is finishing into `main`.
-2. Move its briefs into a new archive folder and add the archive note at the top of each:
+1. Merge every branch of the round that is finishing into `main`.
+2. Move its briefs into a new archive folder named after the sprint and round, and add the archive note at the top of each:
 
    ```sh
-   mkdir -p briefs/archive/sprint-N
-   git mv briefs/<branch>.md briefs/archive/sprint-N/
+   mkdir -p briefs/archive/sprint-S-round-R
+   git mv briefs/<branch>.md briefs/archive/sprint-S-round-R/
    ```
 
    Picture links in an archived brief go three folders up: `../../../docs/wireframe/parts/...`.
 3. Write the new briefs as `briefs/<new branch>.md`, and update the tables here, in `AGENTS.md` ("Find your job") and in the README.
 4. Commit this on `main`, then create the new branches from it, so every branch starts with all briefs and all merged code.
+
+A new sprint starts with round 1 again: `sprint-2-round-1`.

@@ -25,7 +25,7 @@ What they mean in practice:
 1. Run `git branch --show-current`.
 2. Read your brief: `briefs/<branch name>.md`. It says what you build, which part of the wireframe is yours, what you deliver, and what is not yours.
 
-Current sprint: sprint 2.
+Current round: sprint 1, round 2.
 
 | Branch | Brief | Your folder |
 |---|---|---|
@@ -33,16 +33,16 @@ Current sprint: sprint 2.
 | `settings` | `briefs/settings.md` | `src/features/settings/` |
 | `timetable` | `briefs/timetable.md` | `src/features/timetable/` |
 
-If you are on `main` or on a branch that is not in this table, you have no job here. Change nothing and ask your human. The sprint 1 branches (`navbar`, `tasks`, `calendar`, `input-formatter`) are finished and are not in this table any more.
+If you are on `main` or on a branch that is not in this table, you have no job here. Change nothing and ask your human. The round 1 branches (`navbar`, `tasks`, `calendar`, `input-formatter`) are finished and are not in this table any more.
 
-`briefs/archive/` holds the briefs of finished sprints. They are history, not jobs: read them to understand existing code, but never build from them.
+`briefs/archive/` holds the briefs of finished rounds. They are history, not jobs: read them to understand existing code, but never build from them.
 
 The other current briefs are worth reading for the parts that touch yours, but you build only your own.
 
 ## How the app is put together
 
 - It is a desktop app for Linux and Windows, not a website. A desktop window (Electron) shows a React app.
-- The frame in `src/app/` (header, navigation, pages with named places) was built in sprint 1. Ben places the parts into it in `src/app/App.tsx`.
+- The frame in `src/app/` (header, navigation, pages with named places) was built in round 1. Ben places the parts into it in `src/app/App.tsx`.
 - Each branch builds a drop-in part: React components and functions that work on their own and get everything they need through props.
 - No branch places its part into the app. After the branches are merged, Ben puts the parts into their places.
 - A brief fixes the names and props of what you deliver. Other parts and Ben rely on them, so build exactly those.
@@ -86,7 +86,7 @@ The other current briefs are worth reading for the parts that touch yours, but y
 ## Building a drop-in part
 
 - Export what your brief lists from `index.ts` in your folder, with exactly the names and props written there.
-- Your folder may already hold code from an earlier sprint. That is existing code (commandment 5): add what your brief asks for, and ask before changing anything else in it.
+- Your folder may already hold code from an earlier round. That is existing code (commandment 5): add what your brief asks for, and ask before changing anything else in it.
 - Import only from your own folder, from `src/shared/` and from installed packages. Never import from another part's folder, even when it exists on your branch: Ben connects the parts.
 - A component gets its data through props and reports through callback props. It fills the place it is put in and does not depend on the size of the window.
 - Take colours, radii and font sizes from the variables in `src/shared/base.css`. Do not write them by hand.

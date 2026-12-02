@@ -4,10 +4,10 @@ Everything about how we work and how the project is set up. The short version is
 
 ## How we work
 
-The idea: nobody builds "the app". The frame (header, navigation, empty pages) was built in sprint 1, and every branch builds a part that can be dropped into it.
+The idea: nobody builds "the app". The frame (header, navigation, empty pages) was built in round 1 of sprint 1, and every branch builds a part that can be dropped into it.
 
 1. **One part, one branch, one folder.** You and your agent change only the files in your folder. That is why the branches can be merged without conflicts.
-2. **One sprint, one set of briefs.** The current briefs are in `briefs/`, finished sprints in `briefs/archive/`. See [briefs/README.md](../briefs/README.md).
+2. **One round, one set of briefs.** A sprint can have several rounds of parts. The current briefs are in `briefs/`, finished rounds in `briefs/archive/`. See [briefs/README.md](../briefs/README.md).
 3. **Everyone builds drop-in parts.** React components that work on their own and get everything through props. You look at your part on the preview page, not inside the app.
 4. **The brief fixes the contract.** It names the components, their props and the data going in and out. Parts that work together, like the add-task box and the input formatter, agree through these shapes and never import each other.
 5. **The wireframe decides the look.** Everyone has the whole wireframe, and each brief describes in detail which part of it that branch builds. See [docs/wireframe](wireframe/README.md).
@@ -78,11 +78,11 @@ src/
   preview/              shows one part on its own
   test-setup.ts         runs before every test file
 docs/wireframe/         the wireframe: original, pictures, source, marked parts
-briefs/                 one brief per branch of the current sprint
-  archive/              the briefs of finished sprints
+briefs/                 one brief per branch of the current round
+  archive/              the briefs of finished rounds
 ```
 
-A folder under `src/features/` appears when its branch adds its first file. The name in brackets is the sprint 2 branch that owns the folder; folders without one are finished and change only after asking Ben.
+A folder under `src/features/` appears when its branch adds its first file. The name in brackets is the current branch that owns the folder; folders without one are finished and change only after asking Ben.
 
 ### The desktop app
 
@@ -134,7 +134,7 @@ The app keeps its data in the `localStorage` of the app window. Electron stores 
 |---|---|---|
 | `homework-overlay.tasks` | The tasks | `tasks` |
 | `homework-overlay.abbreviations` | The user's own abbreviations | `input-formatter` |
-| `homework-overlay.timetable` | Subjects, lesson times and the week (from sprint 2) | `timetable` |
-| `homework-overlay.settings` | Shortcut and start with computer (from sprint 2) | `settings` |
+| `homework-overlay.timetable` | Subjects, lesson times and the week (from round 2) | `timetable` |
+| `homework-overlay.settings` | Shortcut and start with computer (from round 2) | `settings` |
 
 The app window (`npm run app`), the preview page in your browser and the built app (`npm start`) each keep their own copy, so tasks entered on the preview page do not show up in the app window.
