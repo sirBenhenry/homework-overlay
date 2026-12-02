@@ -99,7 +99,7 @@ it('selects the first task on tab changes and shows details for the chosen row',
   expect(taskDetails().getByText('Closed on')).toBeVisible()
   expect(taskDetails().queryByText('Due')).toBeNull()
 
-  fireEvent.click(taskList().getByRole('button', { name: /^Exercise 1\b/ }))
+  fireEvent.click(taskList().getByText('Exercise 1', { exact: true }))
   expect(taskDetails().getByRole('heading', { name: 'Exercise 1' })).toBeVisible()
 })
 
