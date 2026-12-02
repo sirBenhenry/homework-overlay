@@ -33,7 +33,7 @@ Current round: sprint 1, round 2.
 | `settings` | `briefs/settings.md` | `src/features/settings/` |
 | `timetable` | `briefs/timetable.md` | `src/features/timetable/` |
 
-If you are on `main` or on a branch that is not in this table, you have no job here. Change nothing and ask your human. The round 1 branches (`navbar`, `tasks`, `calendar`, `input-formatter`) are finished and are not in this table any more.
+If you are on `main` or on a branch that is not in this table, you have no job here. Change nothing and ask your human. The round 1 branches (`navbar`, `tasks`, `calendar`, `input-formatter`) are finished, deleted and kept only as tags under `archive/`.
 
 `briefs/archive/` holds the briefs of finished rounds. They are history, not jobs: read them to understand existing code, but never build from them.
 
