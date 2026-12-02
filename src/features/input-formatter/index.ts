@@ -2,4 +2,4 @@
 export { type Abbreviation, DEFAULT_ABBREVIATIONS } from './abbreviations.ts'
 export { type ParseOptions, parseTaskInput } from './parseTaskInput.ts'
 export { useAbbreviations } from './useAbbreviations.ts'
-export { AbbreviationEditor } from './AbbreviationEditor.tsx'
+export { AbbreviationEditor, type AbbreviationEditorProps } from './AbbreviationEditor.tsx'

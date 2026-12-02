@@ -39,10 +39,21 @@ describe('App frame', () => {
     const user = userEvent.setup()
     render(<App />)
 
-    for (const page of PAGES.filter((entry) => entry.id === 'applets' || entry.id === 'settings')) {
-      await user.click(within(nav()).getByRole('button', { name: page.label }))
-      expect(screen.getByText('content')).toBeInTheDocument()
-    }
+    await user.click(within(nav()).getByRole('button', { name: 'Applets' }))
+    expect(screen.getByText('content')).toBeInTheDocument()
+  })
+
+  it('shows the settings and the abbreviation editor on the Settings page', async () => {
+    const user = userEvent.setup()
+    render(<App />)
+
+    await user.click(within(nav()).getByRole('button', { name: 'Settings' }))
+
+    expect(screen.queryByText('content')).not.toBeInTheDocument()
+    expect(screen.getByRole('region', { name: 'Overlay' })).toBeInTheDocument()
+    expect(screen.getByRole('region', { name: 'Abbreviations' })).toBeInTheDocument()
+    expect(screen.queryByRole('region', { name: 'School' })).not.toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Reset settings' })).toBeInTheDocument()
   })
 
   it('shows the timetable and the upcoming tasks on Home', () => {

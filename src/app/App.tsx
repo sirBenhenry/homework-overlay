@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Calendar } from '../features/calendar/index.ts'
-import { parseTaskInput, useAbbreviations } from '../features/input-formatter/index.ts'
+import { AbbreviationEditor, parseTaskInput, useAbbreviations } from '../features/input-formatter/index.ts'
+import { SettingsPanel, useSettings } from '../features/settings/index.ts'
 import { AddTask, TaskList, useTasks } from '../features/tasks/index.ts'
 import { Timetable } from '../features/timetable/index.ts'
 import { todayIso } from '../shared/dates.ts'
@@ -28,11 +29,14 @@ function pageTitle(page: PageId): string {
  * into a draft with the input formatter and saves to the task storage; the
  * task lists on Home and Tasks and the calendar show what is stored. There
  * is no timetable data yet, so the timetable and the calendar get no lessons.
+ * The Settings page shows the stored settings and the abbreviation editor; its
+ * "School" group stays hidden until the timetable editor exists.
  */
 export default function App() {
   const [page, setPage] = useState<PageId>(DEFAULT_PAGE)
   const { tasks, addTask } = useTasks()
   const { abbreviations } = useAbbreviations()
+  const { settings, updateSettings, resetSettings } = useSettings()
 
   // There is no subject list yet, so the subjects are the ones the input
   // formatter knows. That way every subject it finds is also in the select.
@@ -54,7 +58,18 @@ export default function App() {
         {page === 'calendar' && <CalendarPage content={<Calendar tasks={tasks} lessons={[]} />} />}
         {page === 'tasks' && <TasksPage content={<TaskList tasks={tasks} />} />}
         {page === 'applets' && <AppletsPage />}
-        {page === 'settings' && <SettingsPage />}
+        {page === 'settings' && (
+          <SettingsPage
+            content={
+              <SettingsPanel
+                settings={settings}
+                onChange={updateSettings}
+                onReset={resetSettings}
+                abbreviations={<AbbreviationEditor embedded />}
+              />
+            }
+          />
+        )}
       </main>
 
       <NavBar current={page} onNavigate={setPage} />
