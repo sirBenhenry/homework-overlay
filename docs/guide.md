@@ -4,15 +4,15 @@ Everything about how we work and how the project is set up. The short version is
 
 ## How we work
 
-The idea: nobody builds "the app". `navbar` builds an empty frame, and everyone else builds a part that can be dropped into it.
+The idea: nobody builds "the app". The frame (header, navigation, empty pages) was built in sprint 1, and every branch builds a part that can be dropped into it.
 
-1. **One part, one branch, one folder.** You and your agent change only the files in your folder. That is why the four branches can be merged without conflicts.
-2. **`navbar` builds a blank slate.** Header, navigation and empty pages with named empty places. No task list, no calendar.
-3. **The others build drop-in parts.** React components that work on their own and get everything through props. You look at your part on the preview page, not inside the app.
+1. **One part, one branch, one folder.** You and your agent change only the files in your folder. That is why the branches can be merged without conflicts.
+2. **One sprint, one set of briefs.** The current briefs are in `briefs/`, finished sprints in `briefs/archive/`. See [briefs/README.md](../briefs/README.md).
+3. **Everyone builds drop-in parts.** React components that work on their own and get everything through props. You look at your part on the preview page, not inside the app.
 4. **The brief fixes the contract.** It names the components, their props and the data going in and out. Parts that work together, like the add-task box and the input formatter, agree through these shapes and never import each other.
 5. **The wireframe decides the look.** Everyone has the whole wireframe, and each brief describes in detail which part of it that branch builds. See [docs/wireframe](wireframe/README.md).
 6. **Your agent commits, you push.** Look at the result and read the diff before you push: `git push -u origin <your branch>`.
-7. **Ben merges.** When your part is finished, push it and open a pull request into `main`. Ben merges `navbar` first, then the other three, and places the parts into the frame in `src/app/App.tsx`.
+7. **Ben merges.** When your part is finished, push it and open a pull request into `main`. Ben merges it and places the part into the frame in `src/app/App.tsx`.
 
 If something is unclear or missing in your brief, ask Ben. Do not let your agent guess.
 
@@ -67,19 +67,22 @@ index.html              entry page of the app
 preview.html            entry page of the preview
 src/
   main.tsx              starts the React app
-  app/                  the frame: header, navigation, empty pages (navbar)
+  app/                  the frame: header, navigation, pages; the parts are placed here (Ben)
   features/
-    tasks/              task storage, add-task box, task list (tasks)
-    calendar/           two-week calendar (calendar)
-    input-formatter/    typed text -> task draft, abbreviations (input-formatter)
+    tasks/              task storage, add-task box, task list, Tasks page (task-status)
+    calendar/           two-week calendar
+    input-formatter/    typed text -> task draft, abbreviations
+    timetable/          "Today" panel, timetable storage and editor (timetable)
+    settings/           settings storage and Settings page (settings)
   shared/               what all parts have in common
   preview/              shows one part on its own
   test-setup.ts         runs before every test file
 docs/wireframe/         the wireframe: original, pictures, source, marked parts
-briefs/                 one brief per branch
+briefs/                 one brief per branch of the current sprint
+  archive/              the briefs of finished sprints
 ```
 
-The folders under `src/features/` appear when their branch adds its first file.
+A folder under `src/features/` appears when its branch adds its first file. The name in brackets is the sprint 2 branch that owns the folder; folders without one are finished and change only after asking Ben.
 
 ### The desktop app
 
@@ -125,11 +128,13 @@ Tests sit next to the code as `*.test.ts` or `*.test.tsx`. After every test the 
 
 ### Data on the user's computer
 
-Sprint 1 keeps data in the `localStorage` of the app window. Electron stores it in the app's own data folder on the computer.
+The app keeps its data in the `localStorage` of the app window. Electron stores it in the app's own data folder on the computer.
 
 | Key | Content | Written by |
 |---|---|---|
 | `homework-overlay.tasks` | The tasks | `tasks` |
 | `homework-overlay.abbreviations` | The user's own abbreviations | `input-formatter` |
+| `homework-overlay.timetable` | Subjects, lesson times and the week (from sprint 2) | `timetable` |
+| `homework-overlay.settings` | Shortcut and start with computer (from sprint 2) | `settings` |
 
 The app window (`npm run app`), the preview page in your browser and the built app (`npm start`) each keep their own copy, so tasks entered on the preview page do not show up in the app window.

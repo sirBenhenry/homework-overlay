@@ -25,23 +25,26 @@ What they mean in practice:
 1. Run `git branch --show-current`.
 2. Read your brief: `briefs/<branch name>.md`. It says what you build, which part of the wireframe is yours, what you deliver, and what is not yours.
 
+Current sprint: sprint 2.
+
 | Branch | Brief | Your folder |
 |---|---|---|
-| `navbar` | `briefs/navbar.md` | `src/app/` |
-| `tasks` | `briefs/tasks.md` | `src/features/tasks/` |
-| `calendar` | `briefs/calendar.md` | `src/features/calendar/` |
-| `input-formatter` | `briefs/input-formatter.md` | `src/features/input-formatter/` |
+| `task-status` | `briefs/task-status.md` | `src/features/tasks/` |
+| `settings` | `briefs/settings.md` | `src/features/settings/` |
+| `timetable` | `briefs/timetable.md` | `src/features/timetable/` |
 
-If you are on `main` or on a branch that is not in this table, you have no job here yet. Change nothing and ask your human.
+If you are on `main` or on a branch that is not in this table, you have no job here. Change nothing and ask your human. The sprint 1 branches (`navbar`, `tasks`, `calendar`, `input-formatter`) are finished and are not in this table any more.
 
-The other briefs are worth reading for the parts that touch yours, but you build only your own.
+`briefs/archive/` holds the briefs of finished sprints. They are history, not jobs: read them to understand existing code, but never build from them.
+
+The other current briefs are worth reading for the parts that touch yours, but you build only your own.
 
 ## How the app is put together
 
 - It is a desktop app for Linux and Windows, not a website. A desktop window (Electron) shows a React app.
-- The `navbar` branch builds the frame: header, navigation and empty pages. It is a blank slate with named empty places.
-- The other branches each build a drop-in part: React components and functions that work on their own and get everything they need through props.
-- No branch places its part into the app. After all branches are merged, Ben puts the parts into the empty places.
+- The frame in `src/app/` (header, navigation, pages with named places) was built in sprint 1. Ben places the parts into it in `src/app/App.tsx`.
+- Each branch builds a drop-in part: React components and functions that work on their own and get everything they need through props.
+- No branch places its part into the app. After the branches are merged, Ben puts the parts into their places.
 - A brief fixes the names and props of what you deliver. Other parts and Ben rely on them, so build exactly those.
 
 ## Project facts
@@ -68,8 +71,8 @@ The other briefs are worth reading for the parts that touch yours, but you build
 
 | Path | What it is | Who changes it |
 |---|---|---|
-| `src/app/` | The frame of the app | `navbar` |
-| `src/features/<name>/` | One drop-in part per folder | the branch with that name |
+| `src/app/` | The frame of the app, and where the parts are placed | Ben |
+| `src/features/<name>/` | One drop-in part per folder | the branch that has the folder in "Find your job"; nobody else |
 | `src/shared/types.ts` | The data that travels between parts | nobody without asking |
 | `src/shared/base.css` | Colours, sizes and font from the wireframe | nobody without asking |
 | `src/shared/dates.ts` | Helpers for dates | nobody without asking |
@@ -77,17 +80,18 @@ The other briefs are worth reading for the parts that touch yours, but you build
 | `src/preview/`, `src/main.tsx` | Start-up code | nobody without asking |
 | `electron/`, `scripts/` | The desktop window and how it is started | nobody without asking |
 | `docs/wireframe/` | The wireframe | nobody |
-| `briefs/` | The briefs | nobody without asking |
+| `briefs/` | The briefs, and the old ones in `briefs/archive/` | nobody without asking |
 | `package.json`, config files, `AGENTS.md`, `README.md` | Project setup | nobody without asking |
 
 ## Building a drop-in part
 
 - Export what your brief lists from `index.ts` in your folder, with exactly the names and props written there.
-- Import only from your own folder, from `src/shared/` and from installed packages. Never import from another part's folder: it does not exist on your branch.
+- Your folder may already hold code from an earlier sprint. That is existing code (commandment 5): add what your brief asks for, and ask before changing anything else in it.
+- Import only from your own folder, from `src/shared/` and from installed packages. Never import from another part's folder, even when it exists on your branch: Ben connects the parts.
 - A component gets its data through props and reports through callback props. It fills the place it is put in and does not depend on the size of the window.
 - Take colours, radii and font sizes from the variables in `src/shared/base.css`. Do not write them by hand.
 - Use `IsoDate` and the helpers in `src/shared/dates.ts` for days. Do not use `toISOString()` to get a day: it returns the day before for local midnight in Switzerland.
-- To see your part, add a `Preview.tsx` with a default export to your folder, run `npm run dev` and open `http://localhost:5173/preview.html?feature=<your folder name>` in Chrome, Chromium or Edge. The file is found by itself. The `navbar` branch needs no preview: its part is the app, and `npm run app` shows it.
+- To see your part, add a `Preview.tsx` with a default export to your folder, run `npm run dev` and open `http://localhost:5173/preview.html?feature=<your folder name>` in Chrome, Chromium or Edge. The file is found by itself.
 - A new dependency changes `package.json`, which is existing code. Ask first.
 
 Because it is a desktop app:

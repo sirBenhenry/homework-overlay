@@ -1,5 +1,8 @@
 # Brief: navbar
 
+> [!NOTE]
+> **Archived.** This is the brief from sprint 1. The part is built and merged into `main`, and the branch `navbar` has no job any more. It is kept so you can see what this part was meant to do. The current briefs are in [`briefs/`](../../README.md).
+
 | | |
 |---|---|
 | Branch | `navbar` |
@@ -24,7 +27,7 @@ Acceptance criteria:
 
 The whole wireframe is in `docs/wireframe/` and you may look at all of it. Your part is the frame that is the same on all 12 screens, and the position of the content areas. Nothing inside a content area is yours.
 
-![The frame on the Home screen](../docs/wireframe/parts/navbar-home.png)
+![The frame on the Home screen](../../../docs/wireframe/parts/navbar-home.png)
 
 Solid outline: what you build. Dashed outline: the empty places you leave, with their prop names. The same picture for a page with a single place is `docs/wireframe/parts/navbar-calendar.png`.
 

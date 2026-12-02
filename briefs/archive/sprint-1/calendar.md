@@ -1,5 +1,8 @@
 # Brief: calendar
 
+> [!NOTE]
+> **Archived.** This is the brief from sprint 1. The part is built and merged into `main`, and the branch `calendar` has no job any more. It is kept so you can see what this part was meant to do. The current briefs are in [`briefs/`](../../README.md).
+
 | | |
 |---|---|
 | Branch | `calendar` |
@@ -24,7 +27,7 @@ Acceptance criteria:
 
 The whole wireframe is in `docs/wireframe/` and you may look at all of it. Your part is the content area of screen 03: everything between the header and the navigation bar.
 
-![Your part of screen 03](../docs/wireframe/parts/calendar-2-weeks.png)
+![Your part of screen 03](../../../docs/wireframe/parts/calendar-2-weeks.png)
 
 The exact sizes are in `docs/wireframe/source/03-calendar-2-weeks.html`, inside `<main>`. The script at the bottom of that file shows how the lessons are placed.
 

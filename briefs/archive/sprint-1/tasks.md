@@ -1,5 +1,8 @@
 # Brief: tasks
 
+> [!NOTE]
+> **Archived.** This is the brief from sprint 1. The part is built and merged into `main`, and the branch `tasks` has no job any more. It is kept so you can see what this part was meant to do. The current briefs are in [`briefs/`](../../README.md).
+
 | | |
 |---|---|
 | Branch | `tasks` |
@@ -44,9 +47,9 @@ Acceptance criteria:
 
 The whole wireframe is in `docs/wireframe/` and you may look at all of it. Your part is two boxes on the Home screen and the dialog that takes the place of one of them.
 
-![Your two boxes on the Home screen](../docs/wireframe/parts/tasks-home.png)
+![Your two boxes on the Home screen](../../../docs/wireframe/parts/tasks-home.png)
 
-![The dialog after pressing Enter](../docs/wireframe/parts/tasks-new-task.png)
+![The dialog after pressing Enter](../../../docs/wireframe/parts/tasks-new-task.png)
 
 The exact sizes are in `docs/wireframe/source/01-home.html` (`<section aria-label="Upcoming tasks">` and `<section aria-label="Add task">`) and in `docs/wireframe/source/02-home-new-task.html` (`<section role="dialog" aria-label="New task">`).
 

@@ -9,24 +9,24 @@ Everyone has the whole wireframe and may use all of it. Which part of it you bui
 | `wireflow.html` | The original file with all 12 screens. Open it in a browser. |
 | `screens/` | One picture per screen. |
 | `source/` | The markup of each screen. The `style` attributes hold the exact sizes, spacing and colours. |
-| `parts/` | Screens with one branch's part marked. The briefs show them. |
+| `parts/` | Screens with one branch's part marked, named `<branch>-<screen>.png`. The briefs show them, the archived ones too. |
 
 ## The screens
 
-| # | Screen | Sprint 1 |
+| # | Screen | Built by |
 |---|---|---|
-| 01 | Home | Frame: `navbar`. Boxes "Upcoming tasks" and "Add task": `tasks`. The "Today" timetable panel is not built yet. |
-| 02 | Home after typing a task and pressing Enter | The "New task" dialog: `tasks`. The values in it: `input-formatter`. |
-| 03 | Calendar, 2 weeks + weekend | `calendar` |
+| 01 | Home | Sprint 1: frame (`navbar`), "Upcoming tasks" and "Add task" (`tasks`), "Today" panel (Ben). Sprint 2: the `All tasks` link (`task-status`). |
+| 02 | Home after typing a task and pressing Enter | Sprint 1: the "New task" dialog (`tasks`), the values in it (`input-formatter`). |
+| 03 | Calendar, 2 weeks + weekend | Sprint 1: `calendar`. The `Edit timetable` button is not built yet. |
 | 04 | Calendar, jump to date | Not built yet. |
 | 05 | Calendar, day view | Not built yet. |
-| 06 | Calendar, edit timetable | Not built yet. |
+| 06 | Calendar, edit timetable | Sprint 2: `timetable`. |
 | 07 | Calendar, weekend view | Not built yet. |
-| 08 | Tasks | Frame only: `navbar`. List, search and details are not built yet. |
+| 08 | Tasks | Sprint 2: list, tabs, details, mark as done and reopen (`task-status`). Search, `Edit`, `Show in calendar` and `Delete` are not built yet. |
 | 09 | Tasks, search open | Not built yet. |
-| 10 | Applets | Frame only: `navbar`. |
+| 10 | Applets | Frame only. |
 | 11 | Applet: calculator | Not built yet. |
-| 12 | Settings | Frame only: `navbar`. |
+| 12 | Settings | Sprint 2: Overlay group and Timetable row (`settings`). Reminders, Language and About are not built yet. |
 
 Screens 04 and 09 are screens 03 and 08 in another state (date picker open, search for "eng"). Their source files only point to 03 and 08.
 

@@ -1,5 +1,8 @@
 # Brief: input-formatter
 
+> [!NOTE]
+> **Archived.** This is the brief from sprint 1. The part is built and merged into `main`, and the branch `input-formatter` has no job any more. It is kept so you can see what this part was meant to do. The current briefs are in [`briefs/`](../../README.md).
+
 | | |
 |---|---|
 | Branch | `input-formatter` |
@@ -30,7 +33,7 @@ Acceptance criteria:
 
 The whole wireframe is in `docs/wireframe/` and you may look at all of it. You build no visible part of its screens. Your results show up inside parts that others build:
 
-![Where your results appear in the dialog](../docs/wireframe/parts/input-formatter-new-task.png)
+![Where your results appear in the dialog](../../../docs/wireframe/parts/input-formatter-new-task.png)
 
 - **Screen 02, the "New task" dialog.** The user typed `eng ex.2 tomorrow`. The chip after `You typed:` is your `typed`. The Title field `Exercise 2` is your `title`, the Subject field `Englisch` your `subject`, and the Due field `Thu 24.09.2026` your `due` (the dialog turns `2026-09-24` into that text). Time and Notes are empty because you return `null` and `''`. The dialog itself is built on the `tasks` branch.
 - **Screen 01, the "Add task" box.** The placeholder `e.g. eng ex.2 tomorrow` and the hint `Short form gets turned into title, subject and due date.` describe your job. The box is built on the `tasks` branch.

@@ -27,59 +27,50 @@
 
 </div>
 
-## Sprint 1
+## Sprint 2
 
-Four parts, built at the same time. One branch, one folder and one brief each.
+Three parts, built at the same time. One branch, one folder and one brief each.
 
 <table>
   <tr>
-    <td width="50%" valign="top">
-      <img src="docs/wireframe/parts/navbar-home.png" alt="The navbar's part of the wireframe">
+    <td width="33%" valign="top">
+      <img src="docs/wireframe/parts/task-status-tasks.png" alt="The task-status part of the wireframe">
       <br>
-      <b><code>navbar</code></b> &nbsp;·&nbsp; morris
+      <b><code>task-status</code></b>
       <br>
-      <sub>The frame: header, navigation, empty pages</sub>
+      <sub>Mark tasks as done and reopen them, the Tasks page</sub>
       <br>
-      <sub><a href="briefs/navbar.md">Brief</a> &nbsp;·&nbsp; <code>src/app/</code></sub>
+      <sub><a href="briefs/task-status.md">Brief</a> &nbsp;·&nbsp; <code>src/features/tasks/</code></sub>
     </td>
-    <td width="50%" valign="top">
-      <img src="docs/wireframe/parts/tasks-home.png" alt="The tasks part of the wireframe">
+    <td width="33%" valign="top">
+      <img src="docs/wireframe/parts/settings-settings.png" alt="The settings part of the wireframe">
       <br>
-      <b><code>tasks</code></b> &nbsp;·&nbsp; alex
+      <b><code>settings</code></b>
       <br>
-      <sub>Task storage, add-task box, task list</sub>
+      <sub>Settings page, saved settings, reset</sub>
       <br>
-      <sub><a href="briefs/tasks.md">Brief</a> &nbsp;·&nbsp; <code>src/features/tasks/</code></sub>
+      <sub><a href="briefs/settings.md">Brief</a> &nbsp;·&nbsp; <code>src/features/settings/</code></sub>
     </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <img src="docs/wireframe/parts/calendar-2-weeks.png" alt="The calendar's part of the wireframe">
+    <td width="33%" valign="top">
+      <img src="docs/wireframe/parts/timetable-edit-timetable.png" alt="The timetable part of the wireframe">
       <br>
-      <b><code>calendar</code></b> &nbsp;·&nbsp; elio
+      <b><code>timetable</code></b>
       <br>
-      <sub>Two-week calendar</sub>
+      <sub>Enter the timetable: subjects, slots, lesson times</sub>
       <br>
-      <sub><a href="briefs/calendar.md">Brief</a> &nbsp;·&nbsp; <code>src/features/calendar/</code></sub>
-    </td>
-    <td width="50%" valign="top">
-      <img src="docs/wireframe/parts/input-formatter-new-task.png" alt="The input formatter's part of the wireframe">
-      <br>
-      <b><code>input-formatter</code></b> &nbsp;·&nbsp; josh
-      <br>
-      <sub>Typed text to task draft, abbreviations</sub>
-      <br>
-      <sub><a href="briefs/input-formatter.md">Brief</a> &nbsp;·&nbsp; <code>src/features/input-formatter/</code></sub>
+      <sub><a href="briefs/timetable.md">Brief</a> &nbsp;·&nbsp; <code>src/features/timetable/</code></sub>
     </td>
   </tr>
 </table>
+
+Sprint 1 (frame, tasks, calendar, input formatter) is finished and merged. Its briefs are in the [archive](briefs/README.md#archive).
 
 ## Getting started
 
 ```sh
 git clone https://github.com/sirBenhenry/homework-overlay.git
 cd homework-overlay
-git switch <your branch>   # navbar, tasks, calendar or input-formatter
+git switch <your branch>   # task-status, settings or timetable
 npm install
 npm run app                # first run downloads Electron, about 100 MB
 ```
@@ -88,7 +79,7 @@ Then read your brief and start your agent in this folder. It finds its job from 
 
 ## How it fits together
 
-<img src=".github/readme/how-it-fits.svg" alt="Four branches, one folder each. Your agent commits, you push and open a pull request, Ben merges into main and places the parts into the frame." width="100%">
+<img src=".github/readme/how-it-fits.svg" alt="Three branches, one folder each. Your agent commits, you push and open a pull request, Ben merges into main and places the parts into the app." width="100%">
 
 > [!IMPORTANT]
 > Something unclear or missing in your brief? Ask Ben. Do not let your agent guess.
@@ -137,7 +128,7 @@ A card moves to Done when it meets all acceptance criteria, was tested, matches 
 
 <div align="center">
 
-**[Team guide](docs/guide.md)** &nbsp;·&nbsp; **[Wireframe](docs/wireframe/README.md)** &nbsp;·&nbsp; **[Rules for agents](AGENTS.md)**
+**[Team guide](docs/guide.md)** &nbsp;·&nbsp; **[Briefs](briefs/README.md)** &nbsp;·&nbsp; **[Wireframe](docs/wireframe/README.md)** &nbsp;·&nbsp; **[Rules for agents](AGENTS.md)**
 
 <sub>The team guide has the full workflow, the commandments, the folders, shared code, the preview page, tests and stored data.</sub>
 
