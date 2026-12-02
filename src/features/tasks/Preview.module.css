@@ -5,3 +5,9 @@
   grid-template-rows: 300px 300px;
   gap: 24px;
 }
+
+.boardPreview {
+  width: min(100%, 1216px);
+  height: 624px;
+  margin-top: 24px;
+}

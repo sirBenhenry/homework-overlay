@@ -1,5 +1,5 @@
-import { render, screen, within } from '@testing-library/react'
-import { expect, it } from 'vitest'
+import { fireEvent, render, screen, within } from '@testing-library/react'
+import { expect, it, vi } from 'vitest'
 import { SAMPLE_TASKS, SAMPLE_TODAY } from '../../shared/sampleData'
 import { TaskList } from './index'
 
@@ -41,4 +41,16 @@ it('shows the empty message when all tasks are done', () => {
 
   expect(screen.getByText('No open tasks.')).toBeInTheDocument()
   expect(screen.queryByRole('listitem')).not.toBeInTheDocument()
+})
+
+it('shows All tasks only when onShowAll is provided and calls it on click', () => {
+  const onShowAll = vi.fn()
+  const { rerender } = render(<TaskList tasks={[]} />)
+
+  expect(screen.queryByRole('button', { name: 'All tasks' })).toBeNull()
+
+  rerender(<TaskList tasks={[]} onShowAll={onShowAll} />)
+  fireEvent.click(screen.getByRole('button', { name: 'All tasks' }))
+
+  expect(onShowAll).toHaveBeenCalledTimes(1)
 })

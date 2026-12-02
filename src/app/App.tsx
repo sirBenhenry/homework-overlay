@@ -2,7 +2,6 @@ import { useState } from 'react'
 import { Calendar } from '../features/calendar/index.ts'
 import { parseTaskInput, useAbbreviations } from '../features/input-formatter/index.ts'
 import { AddTask, TaskList, useTasks } from '../features/tasks/index.ts'
-import { TaskBoard } from '../features/tasks/TaskBoard'
 import { Timetable } from '../features/timetable/index.ts'
 import { todayIso } from '../shared/dates.ts'
 import type { ParseTaskInput } from '../shared/types.ts'
@@ -32,7 +31,7 @@ function pageTitle(page: PageId): string {
  */
 export default function App() {
   const [page, setPage] = useState<PageId>(DEFAULT_PAGE)
-  const { tasks, addTask, setDone } = useTasks()
+  const { tasks, addTask } = useTasks()
   const { abbreviations } = useAbbreviations()
 
   // There is no subject list yet, so the subjects are the ones the input
@@ -53,9 +52,7 @@ export default function App() {
           />
         )}
         {page === 'calendar' && <CalendarPage content={<Calendar tasks={tasks} lessons={[]} />} />}
-        {page === 'tasks' && (
-          <TasksPage content={<TaskBoard tasks={tasks} onSetDone={setDone} />} />
-        )}
+        {page === 'tasks' && <TasksPage content={<TaskList tasks={tasks} />} />}
         {page === 'applets' && <AppletsPage />}
         {page === 'settings' && <SettingsPage />}
       </main>
