@@ -52,8 +52,51 @@ describe('App frame', () => {
     expect(screen.queryByText('content')).not.toBeInTheDocument()
     expect(screen.getByRole('region', { name: 'Overlay' })).toBeInTheDocument()
     expect(screen.getByRole('region', { name: 'Abbreviations' })).toBeInTheDocument()
-    expect(screen.queryByRole('region', { name: 'School' })).not.toBeInTheDocument()
+    expect(screen.getByRole('region', { name: 'School' })).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Reset settings' })).toBeInTheDocument()
+  })
+
+  it('closes the timetable editor without saving on Cancel', async () => {
+    const user = userEvent.setup()
+    render(<App />)
+
+    await user.click(within(nav()).getByRole('button', { name: 'Settings' }))
+    await user.click(screen.getByRole('button', { name: 'Edit timetable' }))
+    expect(screen.getByRole('heading', { level: 1, name: 'Settings' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Edit timetable' })).toBeInTheDocument()
+
+    await user.click(screen.getByRole('button', { name: '+ Add subject' }))
+    await user.type(screen.getByLabelText('Name'), 'Physik{Enter}')
+    await user.click(screen.getByRole('button', { name: 'Cancel' }))
+
+    expect(screen.getByRole('region', { name: 'Overlay' })).toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: 'Edit timetable' }))
+    expect(screen.getByText('No subjects yet.')).toBeInTheDocument()
+  })
+
+  // The timetable storage keeps its data in memory for the whole test file:
+  // the tests below rely on "Englisch" being in the timetable.
+  it('saves the timetable from Settings and offers its subjects in the add-task box', async () => {
+    const user = userEvent.setup()
+    render(<App />)
+
+    await user.click(within(nav()).getByRole('button', { name: 'Settings' }))
+    await user.click(screen.getByRole('button', { name: 'Edit timetable' }))
+    await user.click(screen.getByRole('button', { name: '+ Add subject' }))
+    await user.type(screen.getByLabelText('Name'), 'Englisch')
+    await user.type(screen.getByLabelText('Room (optional)'), 'R101{Enter}')
+    await user.click(screen.getByRole('button', { name: 'Mon lesson 1: empty' }))
+    await user.click(screen.getByRole('button', { name: 'Save timetable' }))
+
+    expect(screen.getByRole('region', { name: 'Overlay' })).toBeInTheDocument()
+
+    await user.click(within(nav()).getByRole('button', { name: 'Calendar' }))
+    expect(screen.getAllByText(/Englisch/).length).toBeGreaterThan(0)
+
+    await user.click(within(nav()).getByRole('button', { name: 'Home' }))
+    await user.type(screen.getByLabelText('Add task'), 'Vocabulary{Enter}')
+    const dialog = screen.getByRole('dialog', { name: 'New task' })
+    expect(within(within(dialog).getByLabelText('Subject')).getByRole('option', { name: 'Englisch' })).toBeInTheDocument()
   })
 
   it('shows the timetable and the upcoming tasks on Home', () => {
@@ -135,7 +178,7 @@ describe('App frame', () => {
 
     await user.click(within(nav()).getByRole('button', { name: 'Tasks' }))
     expect(screen.queryByText('content')).not.toBeInTheDocument()
-    expect(screen.getByText('Exercise 2')).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Exercise 2' })).toBeInTheDocument()
   })
 
   it('shows a saved task in the calendar', async () => {
@@ -145,5 +188,20 @@ describe('App frame', () => {
     // The task "Exercise 2", due tomorrow, was saved by the test above.
     await user.click(within(nav()).getByRole('button', { name: 'Calendar' }))
     expect(screen.getByText(/Exercise 2/)).toBeInTheDocument()
+  })
+
+  it('opens the task board from All tasks, and a task marked as done leaves Home', async () => {
+    const user = userEvent.setup()
+    render(<App />)
+
+    await user.click(screen.getByRole('button', { name: 'All tasks' }))
+    expect(screen.getByRole('heading', { level: 1, name: 'Tasks' })).toBeInTheDocument()
+
+    await user.click(screen.getByRole('button', { name: 'Mark as done' }))
+    expect(screen.getByRole('button', { name: 'Reopen' })).toBeInTheDocument()
+
+    await user.click(within(nav()).getByRole('button', { name: 'Home' }))
+    const upcoming = screen.getByRole('region', { name: 'Upcoming tasks' })
+    expect(within(upcoming).queryByText('Exercise 2')).not.toBeInTheDocument()
   })
 })

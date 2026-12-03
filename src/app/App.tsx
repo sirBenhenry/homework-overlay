@@ -2,8 +2,8 @@ import { useState } from 'react'
 import { Calendar } from '../features/calendar/index.ts'
 import { AbbreviationEditor, parseTaskInput, useAbbreviations } from '../features/input-formatter/index.ts'
 import { SettingsPanel, useSettings } from '../features/settings/index.ts'
-import { AddTask, TaskList, useTasks } from '../features/tasks/index.ts'
-import { Timetable } from '../features/timetable/index.ts'
+import { AddTask, TaskBoard, TaskList, useTasks } from '../features/tasks/index.ts'
+import { Timetable, TimetableEditor, useTimetable } from '../features/timetable/index.ts'
 import { todayIso } from '../shared/dates.ts'
 import type { ParseTaskInput } from '../shared/types.ts'
 import styles from './App.module.css'
@@ -27,20 +27,30 @@ function pageTitle(page: PageId): string {
  * App frame: header, bottom navigation and pages with named places.
  * Parts are handed into the places here. The add-task box turns typed text
  * into a draft with the input formatter and saves to the task storage; the
- * task lists on Home and Tasks and the calendar show what is stored. There
- * is no timetable data yet, so the timetable and the calendar get no lessons.
- * The Settings page shows the stored settings and the abbreviation editor; its
- * "School" group stays hidden until the timetable editor exists.
+ * Home list, the task board and the calendar show what is stored. The
+ * timetable storage hands its lessons to the "Today" panel and the calendar,
+ * and its subjects to the add-task box and the input formatter. The Settings
+ * page shows the stored settings and the abbreviation editor; its "Edit
+ * timetable" button shows the timetable editor in place of the settings.
  */
 export default function App() {
   const [page, setPage] = useState<PageId>(DEFAULT_PAGE)
-  const { tasks, addTask } = useTasks()
+  // The timetable editor is open in place of the settings. The calendar has no
+  // "Edit timetable" button yet, so Settings is the only way in.
+  const [editingTimetable, setEditingTimetable] = useState(false)
+  const { tasks, addTask, setDone } = useTasks()
   const { abbreviations } = useAbbreviations()
   const { settings, updateSettings, resetSettings } = useSettings()
+  const { timetable, lessons, subjects, saveTimetable } = useTimetable()
 
-  // There is no subject list yet, so the subjects are the ones the input
-  // formatter knows. That way every subject it finds is also in the select.
-  const subjects = abbreviations.filter((entry) => entry.kind === 'subject').map((entry) => entry.full)
+  // Leaving the page closes the editor without saving, like Cancel.
+  function navigate(next: PageId) {
+    setEditingTimetable(false)
+    setPage(next)
+  }
+
+  // Only the subjects of the user's timetable are offered. An abbreviation for
+  // a subject that is not in the timetable assigns no subject.
   const parse: ParseTaskInput = (text) => parseTaskInput(text, { today: todayIso(), subjects, abbreviations })
 
   return (
@@ -50,29 +60,41 @@ export default function App() {
       <main className={styles.content}>
         {page === 'home' && (
           <HomePage
-            timetable={<Timetable lessons={[]} onOpenCalendar={() => setPage('calendar')} />}
-            upcomingTasks={<TaskList tasks={tasks} />}
+            timetable={<Timetable lessons={lessons} onOpenCalendar={() => navigate('calendar')} />}
+            upcomingTasks={<TaskList tasks={tasks} onShowAll={() => navigate('tasks')} />}
             addTask={<AddTask parse={parse} subjects={subjects} onAdd={addTask} />}
           />
         )}
-        {page === 'calendar' && <CalendarPage content={<Calendar tasks={tasks} lessons={[]} />} />}
-        {page === 'tasks' && <TasksPage content={<TaskList tasks={tasks} />} />}
+        {page === 'calendar' && <CalendarPage content={<Calendar tasks={tasks} lessons={lessons} />} />}
+        {page === 'tasks' && <TasksPage content={<TaskBoard tasks={tasks} onSetDone={setDone} />} />}
         {page === 'applets' && <AppletsPage />}
         {page === 'settings' && (
           <SettingsPage
             content={
-              <SettingsPanel
-                settings={settings}
-                onChange={updateSettings}
-                onReset={resetSettings}
-                abbreviations={<AbbreviationEditor embedded />}
-              />
+              editingTimetable ? (
+                <TimetableEditor
+                  timetable={timetable}
+                  onSave={(changed) => {
+                    saveTimetable(changed)
+                    setEditingTimetable(false)
+                  }}
+                  onCancel={() => setEditingTimetable(false)}
+                />
+              ) : (
+                <SettingsPanel
+                  settings={settings}
+                  onChange={updateSettings}
+                  onReset={resetSettings}
+                  onEditTimetable={() => setEditingTimetable(true)}
+                  abbreviations={<AbbreviationEditor embedded />}
+                />
+              )
             }
           />
         )}
       </main>
 
-      <NavBar current={page} onNavigate={setPage} />
+      <NavBar current={page} onNavigate={navigate} />
     </div>
   )
 }
