@@ -1,5 +1,8 @@
 # Brief: task-status
 
+> [!NOTE]
+> **Archived.** This is a brief from sprint 1, round 2. The part is built and merged into `main`, and the branch `task-status` has no job any more. It is kept so you can see what this part was meant to do. The current briefs are in [`briefs/`](../../README.md).
+
 | | |
 |---|---|
 | Sprint | 1, round 2 |
@@ -43,7 +46,7 @@ Acceptance criteria:
 
 The whole wireframe is in `docs/wireframe/` and you may look at all of it. Your part is the Tasks page, screen 08, without its search and without three of its buttons.
 
-![Your part of screen 08](../docs/wireframe/parts/task-status-tasks.png)
+![Your part of screen 08](../../../docs/wireframe/parts/task-status-tasks.png)
 
 The exact sizes are in `docs/wireframe/source/08-tasks.html`: `<section aria-label="Task list">` and `<section aria-label="Task details">`. The script at the bottom of that file shows how the wireframe switches between open and closed tasks: read it, it answers most questions about the closed state.
 

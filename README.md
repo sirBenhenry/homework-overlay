@@ -27,50 +27,59 @@
 
 </div>
 
-## Sprint 1, round 2
+## Sprint 2, round 1
 
-Round 1 is built and merged, so the rest of the sprint backlog is split into a second round. Three parts, built at the same time. One branch, one folder and one brief each.
+Sprint 2 makes the app feature complete. Four packages, one per person, each built in two rounds. One branch, one folder and one brief each.
 
 <table>
   <tr>
-    <td width="33%" valign="top">
-      <img src="docs/wireframe/parts/task-status-tasks.png" alt="The task-status part of the wireframe">
+    <td width="25%" valign="top">
+      <img src="docs/wireframe/screens/01-home.png" alt="The app window">
       <br>
-      <b><code>task-status</code></b>
+      <b><code>desktop</code></b>
       <br>
-      <sub>Mark tasks as done and reopen them, the Tasks page</sub>
+      <sub>The bridge to the computer, data saved in a file</sub>
       <br>
-      <sub><a href="briefs/task-status.md">Brief</a> &nbsp;·&nbsp; <code>src/features/tasks/</code></sub>
+      <sub><a href="briefs/desktop.md">Brief</a> &nbsp;·&nbsp; <code>electron/</code></sub>
     </td>
-    <td width="33%" valign="top">
-      <img src="docs/wireframe/parts/settings-settings.png" alt="The settings part of the wireframe">
+    <td width="25%" valign="top">
+      <img src="docs/wireframe/parts/tasks-2-tasks.png" alt="The tasks-2 part of the wireframe">
       <br>
-      <b><code>settings</code></b>
+      <b><code>tasks-2</code></b>
       <br>
-      <sub>Settings page, saved settings, reset</sub>
+      <sub>Edit and delete tasks, overdue tasks</sub>
       <br>
-      <sub><a href="briefs/settings.md">Brief</a> &nbsp;·&nbsp; <code>src/features/settings/</code></sub>
+      <sub><a href="briefs/tasks-2.md">Brief</a> &nbsp;·&nbsp; <code>src/features/tasks/</code></sub>
     </td>
-    <td width="33%" valign="top">
-      <img src="docs/wireframe/parts/timetable-edit-timetable.png" alt="The timetable part of the wireframe">
+    <td width="25%" valign="top">
+      <img src="docs/wireframe/parts/calendar-settings-calendar-day.png" alt="The calendar-settings part of the wireframe">
       <br>
-      <b><code>timetable</code></b>
+      <b><code>calendar-settings</code></b>
       <br>
-      <sub>Enter the timetable: subjects, slots, lesson times</sub>
+      <sub>Jump to a date, day and weekend view, edit subjects</sub>
       <br>
-      <sub><a href="briefs/timetable.md">Brief</a> &nbsp;·&nbsp; <code>src/features/timetable/</code></sub>
+      <sub><a href="briefs/calendar-settings.md">Brief</a> &nbsp;·&nbsp; <code>src/features/calendar/</code></sub>
+    </td>
+    <td width="25%" valign="top">
+      <img src="docs/wireframe/parts/applets-applet-calculator.png" alt="The applets part of the wireframe">
+      <br>
+      <b><code>applets</code></b>
+      <br>
+      <sub>The Applets page and the calculator</sub>
+      <br>
+      <sub><a href="briefs/applets.md">Brief</a> &nbsp;·&nbsp; <code>src/features/applets/</code></sub>
     </td>
   </tr>
 </table>
 
-Round 1 (frame, tasks, calendar, input formatter) is finished and merged. Its briefs are in the [archive](briefs/README.md#archive).
+Sprint 1 (frame, tasks, calendar, input formatter, task status, settings, timetable) is finished and merged. Its briefs are in the [archive](briefs/README.md#archive).
 
 ## Getting started
 
 ```sh
 git clone https://github.com/sirBenhenry/homework-overlay.git
 cd homework-overlay
-git switch <your branch>   # task-status, settings or timetable
+git switch <your branch>   # desktop, tasks-2, calendar-settings or applets
 npm install
 npm run app                # first run downloads Electron, about 100 MB
 ```
@@ -79,7 +88,7 @@ Then read your brief and start your agent in this folder. It finds its job from 
 
 ## How it fits together
 
-<img src=".github/readme/how-it-fits.svg" alt="Three branches, one folder each. Your agent commits, you push and open a pull request, Ben merges into main and places the parts into the app." width="100%">
+<img src=".github/readme/how-it-fits.svg" alt="Four branches, one folder each. Your agent commits, you push and open a pull request, Ben merges into main and places the parts into the app." width="100%">
 
 > [!IMPORTANT]
 > Something unclear or missing in your brief? Ask Ben. Do not let your agent guess.

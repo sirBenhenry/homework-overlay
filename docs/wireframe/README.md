@@ -13,20 +13,20 @@ Everyone has the whole wireframe and may use all of it. Which part of it you bui
 
 ## The screens
 
-| # | Screen | Built in sprint 1 |
+| # | Screen | Built |
 |---|---|---|
-| 01 | Home | Round 1: frame (`navbar`), "Upcoming tasks" and "Add task" (`tasks`), "Today" panel (Ben). Round 2: the `All tasks` link (`task-status`). |
-| 02 | Home after typing a task and pressing Enter | Round 1: the "New task" dialog (`tasks`), the values in it (`input-formatter`). |
-| 03 | Calendar, 2 weeks + weekend | Round 1: `calendar`. The `Edit timetable` button is not built yet. |
-| 04 | Calendar, jump to date | Not built yet. |
-| 05 | Calendar, day view | Not built yet. |
-| 06 | Calendar, edit timetable | Round 2: `timetable`. |
-| 07 | Calendar, weekend view | Not built yet. |
-| 08 | Tasks | Round 2: list, tabs, details, mark as done and reopen (`task-status`). Search, `Edit`, `Show in calendar` and `Delete` are not built yet. |
+| 01 | Home | Sprint 1, round 1: frame (`navbar`), "Upcoming tasks" and "Add task" (`tasks`), "Today" panel (Ben). Round 2: the `All tasks` link (`task-status`). |
+| 02 | Home after typing a task and pressing Enter | Sprint 1, round 1: the "New task" dialog (`tasks`), the values in it (`input-formatter`). |
+| 03 | Calendar, 2 weeks + weekend | Sprint 1: `calendar`. Sprint 2, round 1: jump to date and `Edit timetable` (`calendar-settings`). |
+| 04 | Calendar, jump to date | Sprint 2, round 1: `calendar-settings`. |
+| 05 | Calendar, day view | Sprint 2, round 1: `calendar-settings`. |
+| 06 | Calendar, edit timetable | Sprint 1, round 2: `timetable`. |
+| 07 | Calendar, weekend view | Sprint 2, round 1: `calendar-settings`. |
+| 08 | Tasks | Sprint 1, round 2: list, tabs, details, mark as done and reopen (`task-status`). Sprint 2, round 1: `Edit` and `Delete` (`tasks-2`). Search and `Show in calendar` come in round 2. |
 | 09 | Tasks, search open | Not built yet. |
-| 10 | Applets | Frame only. |
-| 11 | Applet: calculator | Not built yet. |
-| 12 | Settings | Round 2: Overlay group and Timetable row (`settings`). Reminders, Language and About are not built yet. |
+| 10 | Applets | Sprint 2, round 1: `applets`. |
+| 11 | Applet: calculator | Sprint 2, round 1: `applets`. |
+| 12 | Settings | Sprint 1, round 2: Overlay group and Timetable row (`settings`). Reminders, Language and About are not built yet. |
 
 Screens 04 and 09 are screens 03 and 08 in another state (date picker open, search for "eng"). Their source files only point to 03 and 08.
 

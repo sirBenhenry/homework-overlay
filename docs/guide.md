@@ -60,7 +60,7 @@ There is no router library. The frame switches pages with React state.
 
 ```
 electron/
-  main.js               the desktop side: opens the app window
+  main.js               the desktop side: opens the app window (desktop)
 scripts/
   app.js                what `npm run app` runs
 index.html              entry page of the app
@@ -69,11 +69,12 @@ src/
   main.tsx              starts the React app
   app/                  the frame: header, navigation, pages; the parts are placed here (Ben)
   features/
-    tasks/              task storage, add-task box, task list, Tasks page (task-status)
-    calendar/           two-week calendar
+    tasks/              task storage, add-task box, task list, Tasks page (tasks-2)
+    calendar/           two-week calendar, day and weekend view (calendar-settings)
     input-formatter/    typed text -> task draft, abbreviations
-    timetable/          "Today" panel, timetable storage and editor (timetable)
-    settings/           settings storage and Settings page (settings)
+    timetable/          "Today" panel, timetable storage and editor (calendar-settings)
+    settings/           settings storage and Settings page
+    applets/            the Applets page and the applets (applets)
   shared/               what all parts have in common
   preview/              shows one part on its own
   test-setup.ts         runs before every test file
@@ -92,6 +93,8 @@ The app has two sides:
 - **The page** (everything in `src/`) is the React app. It runs inside the window like a web page and has no access to Node, the file system or Electron. The window is set up that way on purpose (`contextIsolation`, `sandbox`).
 
 With `npm run app` the window shows the dev server, so changes appear at once. With `npm start` it shows the files in `dist/`.
+
+The page reaches the computer only through `desktop` in `src/shared/desktop.ts`: notifications, file dialogs, the shortcut, starting with the computer and the saved data. In the window a preload script provides it (branch `desktop`, sprint 2). On the preview page and in tests a stand-in takes its place, which keeps data in `localStorage` and only logs the rest.
 
 Not built yet:
 
@@ -128,13 +131,14 @@ Tests sit next to the code as `*.test.ts` or `*.test.tsx`. After every test the 
 
 ### Data on the user's computer
 
-The app keeps its data in the `localStorage` of the app window. Electron stores it in the app's own data folder on the computer.
+Every part saves through `loadData` / `saveData` in `src/shared/storage.ts`, never through `localStorage` directly. Until the `desktop` branch is merged, that is the `localStorage` of the app window. After it, the data is in one file, `data.json` in the app's data folder (`~/.config/homework-overlay/` on Linux, `%APPDATA%\homework-overlay\` on Windows).
 
 | Key | Content | Written by |
 |---|---|---|
 | `homework-overlay.tasks` | The tasks | `tasks` |
 | `homework-overlay.abbreviations` | The user's own abbreviations | `input-formatter` |
-| `homework-overlay.timetable` | Subjects, lesson times and the week (from round 2) | `timetable` |
-| `homework-overlay.settings` | Shortcut and start with computer (from round 2) | `settings` |
+| `homework-overlay.timetable` | Subjects, lesson times and the week | `timetable` |
+| `homework-overlay.settings` | Shortcut and start with computer | `settings` |
+| `homework-overlay.applet.<id>` | Data of one applet (from sprint 2, round 2) | `applets` |
 
 The app window (`npm run app`), the preview page in your browser and the built app (`npm start`) each keep their own copy, so tasks entered on the preview page do not show up in the app window.

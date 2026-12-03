@@ -4,13 +4,16 @@ A brief says what one branch builds: the user story, the part of the wireframe, 
 
 Work comes in **rounds**. A round is a set of parts built at the same time, one branch each. When a round is merged, the next part of the backlog becomes the next round, even inside the same sprint.
 
-## Current round: sprint 1, round 2
+## Current round: sprint 2, round 1
 
 | Branch | Brief | Folder | Trello cards |
 |---|---|---|---|
-| `task-status` | [task-status.md](task-status.md) | `src/features/tasks/` | Aufgabe erledigen, Aufgaben unerledigen |
-| `settings` | [settings.md](settings.md) | `src/features/settings/` | Einstellungen |
-| `timetable` | [timetable.md](timetable.md) | `src/features/timetable/` | stundenplan hinzufügen |
+| `desktop` | [desktop.md](desktop.md) | `electron/` | Schnittstelle zwischen App und Computer, Daten in einer Datei speichern |
+| `tasks-2` | [tasks-2.md](tasks-2.md) | `src/features/tasks/` | Aufgabe bearbeiten, Aufgabe löschen, Überfällige Aufgaben |
+| `calendar-settings` | [calendar-settings.md](calendar-settings.md) | `src/features/calendar/`, `src/features/timetable/` | Kalender: Datum wählen und Tagesansicht, Fächer bearbeiten und entfernen |
+| `applets` | [applets.md](applets.md) | `src/features/applets/` | Applet-Grundgerüst, Taschenrechner |
+
+Sprint 2 has four packages, one per person: desktop, tasks, calendar and settings, applets. Each package keeps its branch name for the whole sprint, so round 2 has the same four branches again, created fresh from `main` with new briefs.
 
 Only the briefs directly in this folder are jobs. An agent finds its brief as `briefs/<branch name>.md`.
 
@@ -23,6 +26,7 @@ The branches of a finished round are deleted and kept as tags named `archive/<ro
 | Round | Briefs | Branches, now tags |
 |---|---|---|
 | Sprint 1, round 1 | [navbar](archive/sprint-1-round-1/navbar.md), [tasks](archive/sprint-1-round-1/tasks.md), [calendar](archive/sprint-1-round-1/calendar.md), [input-formatter](archive/sprint-1-round-1/input-formatter.md) | `archive/sprint-1-round-1/navbar`, `…/tasks`, `…/calendar`, `…/input-formatter` |
+| Sprint 1, round 2 | [task-status](archive/sprint-1-round-2/task-status.md), [settings](archive/sprint-1-round-2/settings.md), [timetable](archive/sprint-1-round-2/timetable.md) | `archive/sprint-1-round-2/task-status`, `…/settings`, `…/timetable` |
 
 ## Starting a new round (Ben)
 

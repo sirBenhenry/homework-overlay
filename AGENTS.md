@@ -25,15 +25,16 @@ What they mean in practice:
 1. Run `git branch --show-current`.
 2. Read your brief: `briefs/<branch name>.md`. It says what you build, which part of the wireframe is yours, what you deliver, and what is not yours.
 
-Current round: sprint 1, round 2.
+Current round: sprint 2, round 1.
 
 | Branch | Brief | Your folder |
 |---|---|---|
-| `task-status` | `briefs/task-status.md` | `src/features/tasks/` |
-| `settings` | `briefs/settings.md` | `src/features/settings/` |
-| `timetable` | `briefs/timetable.md` | `src/features/timetable/` |
+| `desktop` | `briefs/desktop.md` | `electron/` |
+| `tasks-2` | `briefs/tasks-2.md` | `src/features/tasks/` |
+| `calendar-settings` | `briefs/calendar-settings.md` | `src/features/calendar/`, `src/features/timetable/` |
+| `applets` | `briefs/applets.md` | `src/features/applets/` |
 
-If you are on `main` or on a branch that is not in this table, you have no job here. Change nothing and ask your human. The round 1 branches (`navbar`, `tasks`, `calendar`, `input-formatter`) are finished, deleted and kept only as tags under `archive/`.
+If you are on `main` or on a branch that is not in this table, you have no job here. Change nothing and ask your human. The branches of sprint 1 (`navbar`, `tasks`, `calendar`, `input-formatter`, `task-status`, `settings`, `timetable`) are finished, deleted and kept only as tags under `archive/`.
 
 `briefs/archive/` holds the briefs of finished rounds. They are history, not jobs: read them to understand existing code, but never build from them.
 
@@ -73,12 +74,14 @@ The other current briefs are worth reading for the parts that touch yours, but y
 |---|---|---|
 | `src/app/` | The frame of the app, and where the parts are placed | Ben |
 | `src/features/<name>/` | One drop-in part per folder | the branch that has the folder in "Find your job"; nobody else |
+| `src/shared/desktop.ts`, `src/shared/storage.ts` | The bridge to the desktop side, and where saved data goes | nobody without asking |
 | `src/shared/types.ts` | The data that travels between parts | nobody without asking |
 | `src/shared/base.css` | Colours, sizes and font from the wireframe | nobody without asking |
 | `src/shared/dates.ts` | Helpers for dates | nobody without asking |
 | `src/shared/sampleData.ts` | The example data the wireframe shows | nobody without asking |
 | `src/preview/`, `src/main.tsx` | Start-up code | nobody without asking |
-| `electron/`, `scripts/` | The desktop window and how it is started | nobody without asking |
+| `electron/` | The desktop side of the app | in sprint 2 the `desktop` branch; nobody else |
+| `scripts/` | How the app is started | nobody without asking |
 | `docs/wireframe/` | The wireframe | nobody |
 | `briefs/` | The briefs, and the old ones in `briefs/archive/` | nobody without asking |
 | `package.json`, config files, `AGENTS.md`, `README.md` | Project setup | nobody without asking |
@@ -90,6 +93,7 @@ The other current briefs are worth reading for the parts that touch yours, but y
 - Import only from your own folder, from `src/shared/` and from installed packages. Never import from another part's folder, even when it exists on your branch: Ben connects the parts.
 - A component gets its data through props and reports through callback props. It fills the place it is put in and does not depend on the size of the window.
 - Take colours, radii and font sizes from the variables in `src/shared/base.css`. Do not write them by hand.
+- Save data only through `loadData` / `saveData` from `src/shared/storage.ts`, never with `localStorage` directly. In the app window the data then goes into a file.
 - Use `IsoDate` and the helpers in `src/shared/dates.ts` for days. Do not use `toISOString()` to get a day: it returns the day before for local midnight in Switzerland.
 - To see your part, add a `Preview.tsx` with a default export to your folder, run `npm run dev` and open `http://localhost:5173/preview.html?feature=<your folder name>` in Chrome, Chromium or Edge. The file is found by itself.
 - A new dependency changes `package.json`, which is existing code. Ask first.
@@ -98,7 +102,7 @@ Because it is a desktop app:
 
 - Load nothing from the internet while the app runs: no CDN, no web fonts, no remote images, no web API. The app has to work offline.
 - No web navigation: no links to other pages, no URLs, no router, and nothing that relies on an address bar or a back button.
-- Code in `src/` runs inside the page. It cannot reach Node, the file system or Electron, so do not import `electron` or `node:` modules there. If your part needs something from the computer, such as files, a shortcut or a notification, ask.
+- Code in `src/` runs inside the page. It cannot reach Node, the file system or Electron, so do not import `electron` or `node:` modules there. What the page may ask of the computer (notifications, file dialogs, the shortcut, starting with the computer) is in `desktop` from `src/shared/desktop.ts`. If your part needs something that is not there, ask.
 - Build nothing that works on only one of the two systems.
 
 ## The wireframe

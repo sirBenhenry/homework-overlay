@@ -1,5 +1,8 @@
 # Brief: timetable
 
+> [!NOTE]
+> **Archived.** This is a brief from sprint 1, round 2. The part is built and merged into `main`, and the branch `timetable` has no job any more. It is kept so you can see what this part was meant to do. The current briefs are in [`briefs/`](../../README.md).
+
 | | |
 |---|---|
 | Sprint | 1, round 2 |
@@ -32,7 +35,7 @@ Acceptance criteria:
 
 The whole wireframe is in `docs/wireframe/` and you may look at all of it. Your part is the whole content area of screen 06.
 
-![Your part of screen 06](../docs/wireframe/parts/timetable-edit-timetable.png)
+![Your part of screen 06](../../../docs/wireframe/parts/timetable-edit-timetable.png)
 
 The exact sizes are in `docs/wireframe/source/06-calendar-edit-timetable.html`, inside `<main>`. The script at the bottom shows how picking a subject and clicking a slot works: read it.
 

@@ -1,5 +1,8 @@
 # Brief: settings
 
+> [!NOTE]
+> **Archived.** This is a brief from sprint 1, round 2. The part is built and merged into `main`, and the branch `settings` has no job any more. It is kept so you can see what this part was meant to do. The current briefs are in [`briefs/`](../../README.md).
+
 | | |
 |---|---|
 | Sprint | 1, round 2 |
@@ -33,7 +36,7 @@ Acceptance criteria:
 
 The whole wireframe is in `docs/wireframe/` and you may look at all of it. Your part is the Settings page, screen 12, without the rows for reminders, language and "About".
 
-![Your part of screen 12](../docs/wireframe/parts/settings-settings.png)
+![Your part of screen 12](../../../docs/wireframe/parts/settings-settings.png)
 
 The exact sizes are in `docs/wireframe/source/12-settings.html`: the `<section aria-label="Overlay">` and `<section aria-label="School">`.
 

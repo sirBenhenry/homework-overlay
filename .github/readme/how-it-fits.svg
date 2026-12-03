@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" width="1200" height="400" role="img" aria-label="Three branches, one folder each. Each agent commits, its human pushes and opens a pull request, and Ben merges them into main and places the parts into the app.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" width="1200" height="400" role="img" aria-label="Four branches, one folder each. Each agent commits, its human pushes and opens a pull request, and Ben merges them into main and places the parts into the app.">
   <style>
     svg { font-family: 'IBM Plex Sans', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; }
     .bg { fill: #ffffff; }
@@ -29,32 +29,39 @@
 
   <rect class="bg border" x="1" y="1" width="1198" height="398" rx="16" stroke-width="2"/>
 
-  <!-- Three branches -->
+  <!-- Four branches -->
   <g>
-    <rect class="bg border" x="40" y="40" width="360" height="120" rx="12" stroke-width="2"/>
-    <text class="text mono" x="64" y="72" font-size="18" font-weight="600">task-status</text>
-    <text class="muted mono" x="64" y="96" font-size="13">src/features/tasks/</text>
-    <text class="text" x="64" y="128" font-size="15">Mark tasks as done, reopen them,</text>
-    <text class="text" x="64" y="147" font-size="15">the Tasks page</text>
+    <rect class="bg border" x="40" y="40" width="260" height="120" rx="12" stroke-width="2"/>
+    <text class="text mono" x="60" y="72" font-size="18" font-weight="600">desktop</text>
+    <text class="muted mono" x="60" y="96" font-size="13">electron/</text>
+    <text class="text" x="60" y="128" font-size="15">The bridge to the computer,</text>
+    <text class="text" x="60" y="147" font-size="15">data saved in a file</text>
 
-    <rect class="bg border" x="420" y="40" width="360" height="120" rx="12" stroke-width="2"/>
-    <text class="text mono" x="444" y="72" font-size="18" font-weight="600">settings</text>
-    <text class="muted mono" x="444" y="96" font-size="13">src/features/settings/</text>
-    <text class="text" x="444" y="128" font-size="15">Settings page, saved settings,</text>
-    <text class="text" x="444" y="147" font-size="15">reset</text>
+    <rect class="bg border" x="327" y="40" width="260" height="120" rx="12" stroke-width="2"/>
+    <text class="text mono" x="347" y="72" font-size="18" font-weight="600">tasks-2</text>
+    <text class="muted mono" x="347" y="96" font-size="13">src/features/tasks/</text>
+    <text class="text" x="347" y="128" font-size="15">Edit and delete tasks,</text>
+    <text class="text" x="347" y="147" font-size="15">overdue tasks</text>
 
-    <rect class="bg border" x="800" y="40" width="360" height="120" rx="12" stroke-width="2"/>
-    <text class="text mono" x="824" y="72" font-size="18" font-weight="600">timetable</text>
-    <text class="muted mono" x="824" y="96" font-size="13">src/features/timetable/</text>
-    <text class="text" x="824" y="128" font-size="15">Enter the timetable: subjects,</text>
-    <text class="text" x="824" y="147" font-size="15">slots, lesson times</text>
+    <rect class="bg border" x="613" y="40" width="260" height="120" rx="12" stroke-width="2"/>
+    <text class="text mono" x="633" y="72" font-size="18" font-weight="600">calendar-settings</text>
+    <text class="muted mono" x="633" y="96" font-size="13">src/features/calendar/</text>
+    <text class="text" x="633" y="128" font-size="15">Jump to a date, day and</text>
+    <text class="text" x="633" y="147" font-size="15">weekend view, edit subjects</text>
+
+    <rect class="bg border" x="900" y="40" width="260" height="120" rx="12" stroke-width="2"/>
+    <text class="text mono" x="920" y="72" font-size="18" font-weight="600">applets</text>
+    <text class="muted mono" x="920" y="96" font-size="13">src/features/applets/</text>
+    <text class="text" x="920" y="128" font-size="15">The Applets page and</text>
+    <text class="text" x="920" y="147" font-size="15">the calculator</text>
   </g>
 
   <!-- Arrows down -->
   <g class="strong" stroke-width="2" fill="none" marker-end="url(#arrow)">
-    <path d="M220,160 V262"/>
-    <path d="M600,160 V262"/>
-    <path d="M980,160 V262"/>
+    <path d="M170,160 V262"/>
+    <path d="M457,160 V262"/>
+    <path d="M743,160 V262"/>
+    <path d="M1030,160 V262"/>
   </g>
 
   <!-- Steps along the arrows -->
