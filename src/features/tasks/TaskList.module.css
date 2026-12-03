@@ -66,3 +66,55 @@
   margin: 0;
   color: var(--color-text-muted);
 }
+
+.board li > button:last-child {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.rowText {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.rowText > span {
+  font-size: var(--text-l);
+  font-weight: 500;
+}
+
+.rowDate {
+  flex-shrink: 0;
+  font-size: var(--text-s);
+  white-space: nowrap;
+}
+
+.board li[data-closed='true'] .rowDate {
+  color: var(--color-text-muted);
+}
+
+.board li[data-closed='true'] > button:first-child {
+  background: var(--color-text);
+  color: var(--color-bg);
+  font-size: 11px;
+}
+
+.heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.heading button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-text);
+  font-size: var(--text-m);
+  text-decoration: underline;
+  cursor: pointer;
+}

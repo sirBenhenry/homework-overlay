@@ -72,7 +72,25 @@ function addTask(input: NewTask): Task {
   return task
 }
 
+function setDone(id: string, done: boolean): void {
+  const index = currentTasks.findIndex(task => task.id === id)
+  if (index === -1 || currentTasks[index].done === done) return
+
+  const nextTasks = [...currentTasks]
+  nextTasks[index] = {
+    ...currentTasks[index],
+    done,
+    doneAt: done ? new Date().toISOString() : null,
+  }
+
+  localStorage.setItem(storageKey, JSON.stringify(nextTasks))
+  currentTasks = nextTasks
+  for (const listener of listeners) {
+    listener()
+  }
+}
+
 export function useTasks() {
   const tasks = useSyncExternalStore(subscribe, () => currentTasks)
-  return { tasks, addTask }
+  return { tasks, addTask, setDone }
 }

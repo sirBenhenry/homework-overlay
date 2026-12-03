@@ -5,6 +5,7 @@ import styles from './TaskList.module.css'
 interface TaskListProps {
   tasks: Task[]
   today?: IsoDate
+  onShowAll?: () => void
 }
 
 const weekdays = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
@@ -19,7 +20,7 @@ function formatDue(due: IsoDate, today: IsoDate): string {
   return `${weekday} ${day}.${month}.`
 }
 
-export function TaskList({ tasks, today = todayIso() }: TaskListProps) {
+export function TaskList({ tasks, today = todayIso(), onShowAll }: TaskListProps) {
   const openTasks = tasks
     .filter((task) => !task.done)
     .sort((a, b) =>
@@ -28,7 +29,14 @@ export function TaskList({ tasks, today = todayIso() }: TaskListProps) {
 
   return (
     <section className={styles.panel} aria-label="Upcoming tasks">
-      <h2>Upcoming tasks</h2>
+      <header className={styles.heading}>
+        <h2>Upcoming tasks</h2>
+        {onShowAll && (
+          <button type="button" onClick={onShowAll}>
+            All tasks
+          </button>
+        )}
+      </header>
 
       {openTasks.length === 0 ? (
         <p>No open tasks.</p>
