@@ -1,2 +1,7 @@
 export { Timetable } from './Timetable.tsx'
 export type { TimetableProps } from './Timetable.tsx'
+export { TimetableEditor } from './TimetableEditor.tsx'
+export type { TimetableEditorProps } from './TimetableEditor.tsx'
+export { useTimetable } from './useTimetable.ts'
+export { EMPTY_TIMETABLE, lessonsFrom } from './timetableData.ts'
+export type { LessonTime, Subject, TimetableData } from './timetableData.ts'
