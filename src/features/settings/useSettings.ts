@@ -5,10 +5,11 @@ import {
   STORAGE_KEY,
   settingsFromUnknown,
 } from './settings.ts'
+import { loadData, saveData } from '../../shared/storage.ts'
 
 function readStored(): Settings {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY)
+    const raw = loadData(STORAGE_KEY)
     if (raw === null) return { ...DEFAULT_SETTINGS }
 
     return settingsFromUnknown(JSON.parse(raw) as unknown)
@@ -30,7 +31,7 @@ function subscribe(listener: () => void) {
 
 function writeSettings(next: Settings) {
   try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(next))
+    saveData(STORAGE_KEY, JSON.stringify(next))
   } catch {
     // Storage full or blocked: keep the in-memory value so the UI still updates.
   }
@@ -51,7 +52,7 @@ function resetSettings() {
 
 /**
  * The user's settings, shared by every caller without a provider. Kept in
- * localStorage under `homework-overlay.settings`.
+ * the saved data under `homework-overlay.settings`.
  */
 export function useSettings(): {
   settings: Settings

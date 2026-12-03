@@ -1,6 +1,7 @@
 import { useSyncExternalStore } from 'react'
 import type { Lesson } from '../../shared/types.ts'
 import { EMPTY_TIMETABLE, isTimetableData, lessonsFrom, type TimetableData } from './timetableData.ts'
+import { loadData, saveData } from '../../shared/storage.ts'
 
 const storageKey = 'homework-overlay.timetable'
 
@@ -21,7 +22,7 @@ function snapshotOf(timetable: TimetableData): Snapshot {
 
 function readTimetable(): TimetableData {
   try {
-    const stored = localStorage.getItem(storageKey)
+    const stored = loadData(storageKey)
     if (stored === null) return EMPTY_TIMETABLE
     const data: unknown = JSON.parse(stored)
     return isTimetableData(data) ? data : EMPTY_TIMETABLE
@@ -44,14 +45,14 @@ function subscribe(listener: () => void) {
 }
 
 function saveTimetable(timetable: TimetableData): void {
-  localStorage.setItem(storageKey, JSON.stringify(timetable))
+  saveData(storageKey, JSON.stringify(timetable))
   current = snapshotOf(timetable)
   for (const listener of listeners) {
     listener()
   }
 }
 
-/** The user's timetable, kept in localStorage, and the lessons and subject names worked out from it. */
+/** The user's timetable, kept in the saved data, and the lessons and subject names worked out from it. */
 export function useTimetable() {
   const snapshot = useSyncExternalStore(subscribe, () => current)
   return { ...snapshot, saveTimetable }

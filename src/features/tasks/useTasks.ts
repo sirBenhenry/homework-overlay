@@ -1,5 +1,6 @@
 import { useSyncExternalStore } from 'react'
 import type { NewTask, Task } from '../../shared/types'
+import { loadData, saveData } from '../../shared/storage'
 
 const storageKey = 'homework-overlay.tasks'
 
@@ -31,7 +32,7 @@ function withDoneAt(task: Task): Task {
 
 function readTasks(): Task[] {
   try {
-    const stored = localStorage.getItem(storageKey)
+    const stored = loadData(storageKey)
     if (stored === null) return []
 
     const data: unknown = JSON.parse(stored)
@@ -63,7 +64,7 @@ function addTask(input: NewTask): Task {
 
   // A new array lets React detect the change in every subscribed component.
   const nextTasks = [...currentTasks, task]
-  localStorage.setItem(storageKey, JSON.stringify(nextTasks))
+  saveData(storageKey, JSON.stringify(nextTasks))
   currentTasks = nextTasks
   for (const listener of listeners) {
     listener()
@@ -83,7 +84,7 @@ function setDone(id: string, done: boolean): void {
     doneAt: done ? new Date().toISOString() : null,
   }
 
-  localStorage.setItem(storageKey, JSON.stringify(nextTasks))
+  saveData(storageKey, JSON.stringify(nextTasks))
   currentTasks = nextTasks
   for (const listener of listeners) {
     listener()
