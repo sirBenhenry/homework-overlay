@@ -1,7 +1,8 @@
 import { type CSSProperties, useEffect, useState } from 'react'
-import { addDays, toIsoDate } from '../../shared/dates.ts'
+import { addDays, fromIsoDate, toIsoDate } from '../../shared/dates.ts'
 import type { IsoDate, Lesson, Task, TimeOfDay } from '../../shared/types.ts'
 import styles from './Calendar.module.css'
+import { DatePicker } from './DatePicker.tsx'
 import {
   type LessonBlock,
   dayLabel,
@@ -57,6 +58,20 @@ export function Calendar({ tasks, lessons, today: todayProp, now: nowProp }: Cal
   const [weekOffset, setWeekOffset] = useState(0)
   const firstMonday = addDays(mondayOf(today), weekOffset * 7)
   const lastDay = addDays(firstMonday, 13)
+  // Keep the opening button so the picker can return keyboard focus to it.
+  const [pickerTrigger, setPickerTrigger] = useState<HTMLButtonElement | null>(null)
+
+  function jumpToDay(day: IsoDate) {
+    const currentMonday = fromIsoDate(mondayOf(today))
+    const targetMonday = fromIsoDate(mondayOf(day))
+    const millisecondsPerWeek = 7 * 24 * 60 * 60 * 1000
+
+    // Local Mondays can be one hour apart from a whole number of weeks
+    // across a daylight-saving change. Rounding gives the calendar week offset.
+    const elapsed = targetMonday.getTime() - currentMonday.getTime()
+    setWeekOffset(Math.round(elapsed / millisecondsPerWeek))
+    setPickerTrigger(null)
+  }
 
   return (
     <div className={styles.calendar}>
@@ -67,7 +82,28 @@ export function Calendar({ tasks, lessons, today: todayProp, now: nowProp }: Cal
         <button type="button" className={styles.arrow} aria-label="Next week" onClick={() => setWeekOffset((w) => w + 1)}>
           ›
         </button>
-        <span className={styles.range}>{rangeLabel(firstMonday, lastDay)}</span>
+        <button
+          type="button"
+          className={styles.range}
+          aria-label="Jump to a date"
+          aria-haspopup="dialog"
+          aria-expanded={pickerTrigger !== null}
+          onClick={event => {
+            setPickerTrigger(pickerTrigger ? null : event.currentTarget)
+          }}
+        >
+          {rangeLabel(firstMonday, lastDay)} <span aria-hidden="true">▾</span>
+        </button>
+
+        {pickerTrigger && (
+          <DatePicker
+            firstShownDay={firstMonday}
+            today={today}
+            trigger={pickerTrigger}
+            onPick={jumpToDay}
+            onClose={() => setPickerTrigger(null)}
+          />
+        )}
         <span className={styles.hint}>2 weeks · weekend combined</span>
         <button type="button" className={styles.todayButton} onClick={() => setWeekOffset(0)}>
           Today

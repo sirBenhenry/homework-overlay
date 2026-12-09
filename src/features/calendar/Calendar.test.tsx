@@ -1,4 +1,4 @@
-import { render, screen, within } from '@testing-library/react'
+import { render, screen, within, fireEvent } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it } from 'vitest'
 import { SAMPLE_LESSONS, SAMPLE_TASKS } from '../../shared/sampleData.ts'
@@ -78,4 +78,41 @@ describe('Calendar', () => {
     expect(within(monday).getAllByText('Mathe')).toHaveLength(1)
     expect(within(monday).getAllByText('Deutsch')).toHaveLength(1)
   })
+})
+
+it('jumps to the Monday of the picked week', () => {
+  renderCalendar()
+
+  const trigger = screen.getByRole('button', { name: 'Jump to a date' })
+  fireEvent.click(trigger)
+
+  const picker = within(screen.getByRole('dialog', { name: 'Jump to date' }))
+  fireEvent.click(picker.getByRole('button', { name: 'Next year' }))
+  expect(picker.getByText('2027')).toBeInTheDocument()
+
+  fireEvent.click(picker.getByRole('button', { name: 'Previous year' }))
+  expect(picker.getByText('2026')).toBeInTheDocument()
+
+  fireEvent.click(picker.getByRole('button', { name: 'Oct' }))
+  fireEvent.click(picker.getByRole('button', { name: '2026-10-04' }))
+
+  // A Sunday belongs to the week that started the previous Monday.
+  expect(trigger).toHaveTextContent('28 Sep')
+  expect(trigger).toHaveAttribute('aria-expanded', 'false')
+})
+
+it('closes the date picker on Escape without changing the shown weeks', () => {
+  renderCalendar()
+
+  const trigger = screen.getByRole('button', { name: 'Jump to a date' })
+  const originalRange = trigger.textContent
+  fireEvent.click(trigger)
+
+  const dialog = screen.getByRole('dialog', { name: 'Jump to date' })
+  fireEvent.click(within(dialog).getByRole('button', { name: 'Oct' }))
+  fireEvent.keyDown(dialog, { key: 'Escape' })
+
+  expect(screen.queryByRole('dialog', { name: 'Jump to date' })).toBeNull()
+  expect(trigger.textContent).toBe(originalRange)
+  expect(trigger).toHaveFocus()
 })
