@@ -25,13 +25,13 @@ What they mean in practice:
 1. Run `git branch --show-current`.
 2. Read your brief: `briefs/<branch name>.md`. It says what you build, which part of the wireframe is yours, what you deliver, and what is not yours.
 
-Current round: sprint 2, round 1.
+Current round: sprint 2 (one round for the whole sprint).
 
 | Branch | Brief | Your folder |
 |---|---|---|
 | `desktop` | `briefs/desktop.md` | `electron/` |
 | `tasks-2` | `briefs/tasks-2.md` | `src/features/tasks/` |
-| `calendar-settings` | `briefs/calendar-settings.md` | `src/features/calendar/`, `src/features/timetable/` |
+| `calendar-settings` | `briefs/calendar-settings.md` | `src/features/calendar/`, `src/features/timetable/`, `src/features/settings/` |
 | `applets` | `briefs/applets.md` | `src/features/applets/` |
 
 If you are on `main` or on a branch that is not in this table, you have no job here. Change nothing and ask your human. The branches of sprint 1 (`navbar`, `tasks`, `calendar`, `input-formatter`, `task-status`, `settings`, `timetable`) are finished, deleted and kept only as tags under `archive/`.

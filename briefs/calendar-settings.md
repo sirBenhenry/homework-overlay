@@ -2,19 +2,22 @@
 
 | | |
 |---|---|
-| Sprint | 2, round 1 |
+| Sprint | 2 |
 | Branch | `calendar-settings` |
-| Your folders | `src/features/calendar/`, `src/features/timetable/` |
-| Trello cards | Kalender: Datum wählen und Tagesansicht (2 · L), Fächer bearbeiten und entfernen (3 · S) |
+| Your folders | `src/features/calendar/`, `src/features/timetable/`, `src/features/settings/` |
+| Trello cards | Kalender: Datum wählen und Tagesansicht (2 · L), Fächer bearbeiten und entfernen (3 · S), Notifications (3 · M), Daten sichern und wiederherstellen (2 · S), Über die App (2 · S) |
 
 ## What you build
 
 1. The rest of the calendar: jumping to a date, the day view, the weekend view, the `Edit timetable` button, and opening the calendar at a given day.
 2. Subjects in the timetable editor can be renamed, given another room, or removed.
+3. Reminders: a system notification about tasks that are due, and the `Reminders` setting.
+4. The `About` group on the Settings page, with the version, feedback, and saving and restoring all data (backup).
+5. The settings `Open / close shortcut` and `Start with computer` really reach the computer.
 
-Both folders already hold code from sprint 1 (`Calendar`, `Timetable`, `TimetableEditor`, `useTimetable`). That is existing code (AGENTS.md, commandment 5). Change in it what this brief asks for. Ask before you change anything else.
+Do them in this order. 1 and 2 first.
 
-The package is called "calendar-settings" because in round 2 it also gets the rest of the Settings page (reminders, backup, About). In round 1 `src/features/settings/` is **not** yours yet.
+All three folders already hold code from sprint 1 (`Calendar`, `Timetable`, `TimetableEditor`, `useTimetable`, `SettingsPanel`, `useSettings`). That is existing code (AGENTS.md, commandment 5). Change in it what this brief asks for. Ask before you change anything else.
 
 You do not put anything into the app. Ben passes the new props in `src/app/App.tsx` after the merge.
 
@@ -24,13 +27,13 @@ You do not put anything into the app. Ben passes the new props in `src/app/App.t
 
 > Als Nutzer will ich im Kalender zu einem beliebigen Datum springen und einen einzelnen Tag genauer ansehen können, damit ich weiter vorausplanen kann.
 
-Acceptance criteria (written for this round):
+Acceptance criteria (written for this sprint):
 
 - Über den Datumsbereich kann man ein Jahr, einen Monat und einen Tag wählen. Der Kalender springt in die Woche dieses Tages (Screen 04).
 - Ein Klick auf einen Tag öffnet die Tagesansicht mit Lektionen, fälligen und kommenden Aufgaben (Screen 05).
 - Ein Klick auf das Wochenende öffnet die Wochenendansicht (Screen 07).
 - Der Knopf «Edit timetable» öffnet den Stundenplan-Editor (Screens 03, 05).
-- Der Kalender kann direkt bei einem bestimmten Tag geöffnet werden (für «Show in calendar» in Runde 2).
+- Der Kalender kann direkt bei einem bestimmten Tag geöffnet werden (für «Show in calendar» auf der Aufgabenseite).
 
 ### Fächer bearbeiten und entfernen
 
@@ -43,9 +46,39 @@ Acceptance criteria:
 - Ein entferntes Fach verschwindet aus allen Lektionen, nach einer Rückfrage.
 - Bestehende Aufgaben behalten ihren Fachnamen.
 
+### Notifications
+
+> Als Nutzer möchte ich an anstehende Fristen erinnert werden, indem ich eine Pop-up-Benachrichtigung erhalte.
+
+Acceptance criteria (written for this sprint):
+
+- Die Benachrichtigung kommt früh genug, damit man reagieren kann: am Vorabend um 18:00 oder am Morgen um 07:00, wie in den Einstellungen gewählt, oder gar nicht.
+- Die Aufgaben (Titel, Fach, bei einer einzelnen Aufgabe auch die Notizen) stehen in der Benachrichtigung.
+- Lief die App zur Erinnerungszeit nicht, kommt die Erinnerung, sobald sie läuft, am selben Tag.
+
+### Daten sichern und wiederherstellen
+
+> Als Nutzer möchte ich meine Aufgaben, meinen Stundenplan und meine Einstellungen in eine Datei exportieren und wieder importieren können, damit ich nichts verliere, wenn ich den Computer wechsle.
+
+Acceptance criteria:
+
+- Alle Daten können in eine Datei exportiert werden.
+- Ein Import stellt alles wieder her.
+- Vor dem Überschreiben bestehender Daten fragt die App nach.
+
+### Über die App
+
+> Als Nutzer möchte ich in den Einstellungen sehen, welche Version ich habe, und von dort meine Daten sichern können, damit ich bei Problemen weiss, was ich melden muss.
+
+Acceptance criteria:
+
+- Die Gruppe «About» zeigt Name und Versionsnummer der App.
+- Von hier aus können die Daten exportiert und importiert werden (Story «Daten sichern und wiederherstellen»).
+- Es steht, wie man Feedback gibt, ohne Link ins Internet.
+
 ## Your part of the wireframe
 
-The whole wireframe is in `docs/wireframe/` and you may look at all of it. Your parts are on screens 03, 04, 05 and 07. The two-week grid itself was built in sprint 1.
+The whole wireframe is in `docs/wireframe/` and you may look at all of it. Your parts are on screens 03, 04, 05, 07 and 12. The two-week grid and most of the Settings page were built in sprint 1.
 
 ### Screen 03: the week view, what is new
 
@@ -107,10 +140,31 @@ Screen 06 shows the subject list on the right of the editor, but no way to chang
 - Everything happens in the draft: only `Save timetable` keeps it, and `Cancel` (top right) throws it away, as with all other changes in the editor.
 - Tasks are not touched. A task keeps the subject name it had.
 
+### Screen 12: Settings, what is new
+
+![Screen 12](../docs/wireframe/screens/12-settings.png)
+
+The exact sizes are in `docs/wireframe/source/12-settings.html`. The Overlay group and the Timetable row exist. New:
+
+- **`Reminders`** in the `School` group, after `Timetable`: `When to remind about tasks due`, and on the right a select (36 px high, padding 0 10 px, 1 px strong outline, 8 px radius, 14 px, `aria-label="Reminder time"`) with `Day before, 18:00` (the default), `Morning of, 07:00` and `Off`. The `School` group is now always shown; only its `Timetable` row still depends on `onEditTimetable`.
+- **`General`** group after `School`, with the row `About`: `Version, feedback, data export`, and `Open` on the right (36 px high, like `Change`).
+- **Not this sprint:** the `Language` row. Leave it out.
+
+**Not in the wireframe, but yours:**
+
+- **The About group open.** `Open` turns into `Close`, and below the row, in the same group, with the row's padding:
+  - `Homework Overlay` (15 px, weight 600) and `Version 0.0.0` (14 px, muted; the number is `desktop.version`, which says `preview` on the preview page).
+  - `Feedback`: the text `Found a bug or have an idea? Tell the team who made the app, and say which version you have.` (14 px). No link, no e-mail address.
+  - `Your data`: `Saves your tasks, timetable, abbreviations, settings and applets into one file, and brings them back from it.` (13 px, muted), then the buttons `Export data…` and `Import data…` (like `Change`), 8 px apart.
+- **Messages** after the buttons, 13 px: `Backup saved.` after a save, `This file is not a Homework Overlay backup.` after a wrong file.
+- **Import confirmation.** Before anything is overwritten, the buttons are replaced by the question `Replace your data with the backup from 9.12.2026? What you entered since then is lost.` with `Cancel` and `Replace` (dark fill, white text), the same pattern as `Reset settings`.
+- **Shortcut refused.** If the computer refuses the shortcut, a line under the shortcut row (13 px): `This key combination is used by another program. Pick another one.`
+
 **On these screens, but not yours**
 
-- The header and the navigation bar (`src/app/`).
-- Clicking a task card to open it on the Tasks page. The cards are not links in this round.
+- The header and the navigation bar (`src/app/`), including the shortcut hint in the header.
+- Clicking a task card to open it on the Tasks page. The cards are not links.
+- The `Language` row (sprint 3).
 
 ## What you deliver
 
@@ -144,6 +198,67 @@ function renameSubject(timetable: TimetableData, oldName: string, subject: Subje
 function removeSubject(timetable: TimetableData, name: string): TimetableData
 ```
 
+### 3. Settings: the new field
+
+`Settings` in `settings.ts` gets `reminders: 'dayBefore' | 'morning' | 'off'`, default `'dayBefore'`. `settingsFromUnknown` reads it like the other fields, so stored settings without it get the default. `Reset settings` resets it too; change its question to `Reset the shortcut, "Start with computer" and reminders to their defaults?`.
+
+`SettingsPanel` gets one new prop, and shows the Reminders row and the About group as described above:
+
+| Prop | Type | Meaning |
+|---|---|---|
+| `settings`, `onChange`, `onReset`, `onEditTimetable`, `abbreviations` | as before | unchanged. A new reminder choice comes through `onChange({ reminders })`. |
+| `shortcutRefused` | `boolean`, optional | When `true`, the line `This key combination is used by another program…` is shown under the shortcut row. |
+
+### 4. `useApplySettings`
+
+```ts
+function useApplySettings(settings: Settings): { shortcutRefused: boolean }
+```
+
+Ben calls it once, in `App`. It passes the settings on to the computer through `desktop` from `src/shared/desktop.ts`:
+
+- when it first runs, and whenever `settings.shortcut` changes: `desktop.setShortcut(settings.shortcut)`. `shortcutRefused` is `true` while the last call resolved `false`.
+- when it first runs, and whenever `settings.startWithComputer` changes: `desktop.setStartWithComputer(settings.startWithComputer)`.
+
+The desktop side is built at the same time by the `desktop` branch. On your branch, and on the preview page, `desktop` is the stand-in, which logs the calls: that is how you check them.
+
+### 5. `useReminders`
+
+```ts
+function useReminders(tasks: Task[], when: Settings['reminders']): void
+```
+
+Ben calls it once, in `App`, with all tasks. The page keeps running while the overlay is hidden, so the reminders come from here, through `desktop.notify`.
+
+- `'dayBefore'`: at 18:00, one notification about the open tasks due **tomorrow**.
+- `'morning'`: at 07:00, one notification about the open tasks due **today**.
+- `'off'`: none. No tasks due: no notification.
+- Check once a minute (a timer). If the app was not running, or the computer was asleep, at the reminder time, remind at the next check on the same day, until midnight. Never twice for the same day: keep the day of the last reminder through `loadData` / `saveData` under `homework-overlay.reminders`.
+- The text: title `1 task due tomorrow`, `3 tasks due tomorrow`, `2 tasks due today`. Body: one line per task, `Exercise 2 · Englisch` (only the title when there is no subject). For a single task, its notes follow on the next line (at most 120 characters, cut with `…`). More than 4 tasks: the first 3 and `and 2 more`.
+- Put the decision into a pure function that the hook calls every minute, so it can be tested without timers:
+
+  ```ts
+  function reminderFor(now: Date, tasks: Task[], when: Settings['reminders'], lastReminded: IsoDate | null): DesktopNotification | null
+  ```
+
+### 6. Backup
+
+Put it into `backup.ts`, using `desktop.storage` from `src/shared/desktop.ts` (it has `keys()`, `read` and `write`):
+
+- **Export** collects every key from `desktop.storage.keys()` that starts with `homework-overlay.`, with its string, into one JSON file:
+
+  ```json
+  { "app": "homework-overlay", "backupVersion": 1, "exportedAt": "2026-12-09T13:00:00.000Z", "data": { "homework-overlay.tasks": "[...]" } }
+  ```
+
+  and hands it to `desktop.saveTextFile({ suggestedName: 'homework-overlay-backup-2026-12-09.json', content })`, with today's date (`todayIso()`).
+- **Import** calls `desktop.openTextFile()`. `null` means the user cancelled: nothing happens. A file that is not valid JSON of the shape above (wrong `app`, `data` not an object of strings) is refused with the message. A valid one is confirmed first (see above, with the date of `exportedAt`). `Replace` writes every key of `data` that starts with `homework-overlay.` through `desktop.storage.write`, and then reloads the page (`window.location.reload()`), so every part reads its data again. Keys that are not in the backup stay as they are.
+- Pure functions for the tests: `createBackup(read: (key: string) => string | null, keys: string[], now: Date): string` and `parseBackup(text: string): Backup | null`.
+
+### Esc
+
+In the app window, an Esc that no part uses hides the overlay. So wherever your parts use Esc (the jump-to-date popup, the timetable editor, recording a shortcut, the confirmations), call `event.preventDefault()` on that key event. The frame then leaves the overlay open. The timetable editor and the shortcut recording already use Esc: add it there too.
+
 ## Input and output
 
 - **In:** `tasks` and `lessons` as before. `onEditTimetable` comes from Ben, so in your preview use `() => console.log('edit timetable')`.
@@ -152,19 +267,28 @@ function removeSubject(timetable: TimetableData, name: string): TimetableData
 
   ```tsx
   <CalendarPage content={<Calendar key={calendarDay} tasks={tasks} lessons={lessons} onEditTimetable={openEditor} initialDay={calendarDay} />} />
+
+  const { settings, updateSettings, resetSettings } = useSettings()
+  const { shortcutRefused } = useApplySettings(settings)
+  useReminders(tasks, settings.reminders)
+  <SettingsPanel settings={settings} onChange={updateSettings} onReset={resetSettings} onEditTimetable={…} abbreviations={…} shortcutRefused={shortcutRefused} />
   ```
+
+  Export `useApplySettings` and `useReminders` from `src/features/settings/index.ts`. `tasks` come from `useTasks()` in the tasks folder: do not import it. In your preview, use the sample tasks from `src/shared/sampleData.ts`.
 
 ## Not part of this
 
-- The settings page, reminders, backup and About: round 2.
-- `Show in calendar` on the Tasks page: that is the tasks branch in round 2. You only provide `initialDay`.
+- `Show in calendar` on the Tasks page: that is the tasks branch. You only provide `initialDay`.
+- The shortcut itself, the tray and the autostart: the `desktop` branch builds them behind `desktop`. You only call them.
+- The `Language` row and anything else on the Settings page not named here (sprint 3).
+- The hint `[SHORTCUT] opens / closes the overlay` in the header: Ben does it.
 - Changing tasks from the calendar, or dragging lessons.
 - Lessons on Saturday or Sunday (the timetable has only Monday to Friday).
-- Placing anything into the app. No file outside your two folders.
+- Placing anything into the app. No file outside your three folders.
 
 ## Preview and tests
 
-Extend `src/features/calendar/Preview.tsx`: the calendar with the sample tasks and lessons from `src/shared/sampleData.ts`, a fixed `today` and `now` like the wireframe (Wednesday 23.09.2026, 11:10), and `onEditTimetable`. Add a second calendar, or a switch, with `initialDay` set to a Saturday. Extend the timetable preview so you can try renaming and removing. Open `?feature=calendar` and `?feature=timetable`.
+Extend `src/features/calendar/Preview.tsx`: the calendar with the sample tasks and lessons from `src/shared/sampleData.ts`, a fixed `today` and `now` like the wireframe (Wednesday 23.09.2026, 11:10), and `onEditTimetable`. Add a second calendar, or a switch, with `initialDay` set to a Saturday. Extend the timetable preview so you can try renaming and removing. Extend the settings preview with the new rows, the About group and a button that triggers a reminder now. Open `?feature=calendar`, `?feature=timetable` and `?feature=settings`.
 
 Write tests next to your code. At least:
 
@@ -176,12 +300,17 @@ Write tests next to your code. At least:
 - `Edit timetable` calls `onEditTimetable`, and is missing without it.
 - `renameSubject` renames in `subjects` and in every slot. `removeSubject` removes it and empties its slots. Neither changes the timetable it was given.
 - In the editor: rename a subject (the grid shows the new name). A duplicate name is refused. `Remove` asks first and empties the slots. `Cancel` of the editor keeps the old timetable.
+- Settings: stored settings without `reminders` read as `'dayBefore'`. The select changes it through `onChange`. Reset resets it.
+- `useApplySettings` calls `setShortcut` and `setStartWithComputer` at first and on a change, and not again when nothing changed. A refused shortcut gives `shortcutRefused: true` and the panel shows the line.
+- `reminderFor`: day before at 18:00 and at 21:00 (catch-up) gives the tasks due tomorrow. At 17:59 nothing. Not twice on the same day. Done tasks are left out. `'off'` gives nothing. The texts for 1 task with notes, 3 tasks, and more than 4.
+- Backup: `createBackup` takes only `homework-overlay.` keys. `parseBackup` refuses a wrong file and accepts a good one. Import asks first, `Cancel` writes nothing, `Replace` writes the keys and reloads (replace `window.location.reload` with a spy in the test).
+- About shows the version from `desktop.version`.
 - Keep every existing test passing.
 
 ## Done when
 
 - Every acceptance criterion above is met.
 - `npm run lint`, `npm test` and `npm run build` pass.
-- On the preview page the calendar matches screens 03, 04, 05 and 07, apart from the parts marked as not yours.
+- On the preview page the calendar matches screens 03, 04, 05 and 07, and the Settings page matches screen 12, apart from the parts marked as not yours.
 - The code has comments where a reader would otherwise have to guess.
 - Your human has looked at it on the preview page and agrees.

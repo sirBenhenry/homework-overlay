@@ -27,9 +27,9 @@
 
 </div>
 
-## Sprint 2, round 1
+## Sprint 2
 
-Sprint 2 makes the app feature complete. Four packages, one per person, each built in two rounds. One branch, one folder and one brief each.
+Sprint 2 makes the app feature complete. Four packages, one per person, in a single round. One branch, one brief and its folders each.
 
 <table>
   <tr>
@@ -38,7 +38,7 @@ Sprint 2 makes the app feature complete. Four packages, one per person, each bui
       <br>
       <b><code>desktop</code></b>
       <br>
-      <sub>The bridge to the computer, data saved in a file</sub>
+      <sub>The bridge to the computer, data saved in a file, the shortcut overlay, tray and autostart</sub>
       <br>
       <sub><a href="briefs/desktop.md">Brief</a> &nbsp;·&nbsp; <code>electron/</code></sub>
     </td>
@@ -47,7 +47,7 @@ Sprint 2 makes the app feature complete. Four packages, one per person, each bui
       <br>
       <b><code>tasks-2</code></b>
       <br>
-      <sub>Edit and delete tasks, overdue tasks</sub>
+      <sub>Edit, delete, overdue, search and repeating tasks, show in calendar</sub>
       <br>
       <sub><a href="briefs/tasks-2.md">Brief</a> &nbsp;·&nbsp; <code>src/features/tasks/</code></sub>
     </td>
@@ -56,16 +56,16 @@ Sprint 2 makes the app feature complete. Four packages, one per person, each bui
       <br>
       <b><code>calendar-settings</code></b>
       <br>
-      <sub>Jump to a date, day and weekend view, edit subjects</sub>
+      <sub>Jump to a date, day and weekend view, edit subjects, reminders, backup, About</sub>
       <br>
-      <sub><a href="briefs/calendar-settings.md">Brief</a> &nbsp;·&nbsp; <code>src/features/calendar/</code></sub>
+      <sub><a href="briefs/calendar-settings.md">Brief</a> &nbsp;·&nbsp; <code>calendar/</code>, <code>timetable/</code>, <code>settings/</code></sub>
     </td>
     <td width="25%" valign="top">
       <img src="docs/wireframe/parts/applets-applet-calculator.png" alt="The applets part of the wireframe">
       <br>
       <b><code>applets</code></b>
       <br>
-      <sub>The Applets page and the calculator</sub>
+      <sub>The Applets page, calculator, grade calculator, sticky notes, whiteboard</sub>
       <br>
       <sub><a href="briefs/applets.md">Brief</a> &nbsp;·&nbsp; <code>src/features/applets/</code></sub>
     </td>

@@ -138,7 +138,8 @@ Every part saves through `loadData` / `saveData` in `src/shared/storage.ts`, nev
 | `homework-overlay.tasks` | The tasks | `tasks` |
 | `homework-overlay.abbreviations` | The user's own abbreviations | `input-formatter` |
 | `homework-overlay.timetable` | Subjects, lesson times and the week | `timetable` |
-| `homework-overlay.settings` | Shortcut and start with computer | `settings` |
-| `homework-overlay.applet.<id>` | Data of one applet (from sprint 2, round 2) | `applets` |
+| `homework-overlay.settings` | Shortcut, start with computer and reminder time | `settings` |
+| `homework-overlay.reminders` | The day of the last reminder | `calendar-settings` |
+| `homework-overlay.applet.<id>` | Data of one applet (from sprint 2) | `applets` |
 
 The app window (`npm run app`), the preview page in your browser and the built app (`npm start`) each keep their own copy, so tasks entered on the preview page do not show up in the app window.

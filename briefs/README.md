@@ -4,16 +4,16 @@ A brief says what one branch builds: the user story, the part of the wireframe, 
 
 Work comes in **rounds**. A round is a set of parts built at the same time, one branch each. When a round is merged, the next part of the backlog becomes the next round, even inside the same sprint.
 
-## Current round: sprint 2, round 1
+## Current round: sprint 2
 
 | Branch | Brief | Folder | Trello cards |
 |---|---|---|---|
-| `desktop` | [desktop.md](desktop.md) | `electron/` | Schnittstelle zwischen App und Computer, Daten in einer Datei speichern |
-| `tasks-2` | [tasks-2.md](tasks-2.md) | `src/features/tasks/` | Aufgabe bearbeiten, Aufgabe löschen, Überfällige Aufgaben |
-| `calendar-settings` | [calendar-settings.md](calendar-settings.md) | `src/features/calendar/`, `src/features/timetable/` | Kalender: Datum wählen und Tagesansicht, Fächer bearbeiten und entfernen |
-| `applets` | [applets.md](applets.md) | `src/features/applets/` | Applet-Grundgerüst, Taschenrechner |
+| `desktop` | [desktop.md](desktop.md) | `electron/` | Schnittstelle zwischen App und Computer, Daten in einer Datei speichern, Overlay per Tastenkürzel, Im Hintergrund laufen und mit dem Computer starten |
+| `tasks-2` | [tasks-2.md](tasks-2.md) | `src/features/tasks/` | Aufgabe bearbeiten, Aufgabe löschen, Überfällige Aufgaben, Aufgaben suchen, Wiederholende Aufgaben, Aufgabe im Kalender anzeigen |
+| `calendar-settings` | [calendar-settings.md](calendar-settings.md) | `src/features/calendar/`, `src/features/timetable/`, `src/features/settings/` | Kalender: Datum wählen und Tagesansicht, Fächer bearbeiten und entfernen, Notifications, Daten sichern und wiederherstellen, Über die App |
+| `applets` | [applets.md](applets.md) | `src/features/applets/` | Applet-Grundgerüst, Taschenrechner, Notenrechner, Sticky Notes, Skizzen-Whiteboard |
 
-Sprint 2 has four packages, one per person: desktop, tasks, calendar and settings, applets. Each package keeps its branch name for the whole sprint, so round 2 has the same four branches again, created fresh from `main` with new briefs.
+Sprint 2 has four packages, one per person: desktop, tasks, calendar and settings, applets. Sprint 2 is a single round: each brief covers all of its package's cards for the whole sprint. Every package should be merged two days before the sprint review, so there is time to test the whole app.
 
 Only the briefs directly in this folder are jobs. An agent finds its brief as `briefs/<branch name>.md`.
 
@@ -50,4 +50,4 @@ The branches of a finished round are deleted and kept as tags named `archive/<ro
    git push origin --delete <branch>
    ```
 
-A new sprint starts with round 1 again: `sprint-2-round-1`.
+A sprint with a single round is archived as `sprint-S`, for example `briefs/archive/sprint-2/` and the tags `archive/sprint-2/<branch>`. A sprint with several rounds uses `sprint-S-round-R`.
