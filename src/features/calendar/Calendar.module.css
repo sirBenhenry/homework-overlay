@@ -422,3 +422,69 @@
   position: relative;
   color: var(--color-text-muted);
 }
+
+.editTimetable {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  margin-left: auto;
+  padding: 0 16px;
+  border: 2px solid var(--color-border-strong);
+  border-radius: var(--radius-s);
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-size: var(--text-l);
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.editTimetable > span {
+  font-size: 16px;
+  line-height: 1;
+}
+
+.day,
+.weekend {
+  position: relative;
+}
+
+/* Cover the whole cell with a native button while keeping its labels readable. */
+.openCell {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  cursor: pointer;
+}
+
+.openCell:focus-visible {
+  outline: 2px solid var(--color-border-strong);
+  outline-offset: -3px;
+}
+
+.backButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 12px;
+  border: 2px solid var(--color-border-strong);
+  border-radius: var(--radius-s);
+  background: var(--color-bg);
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.detailTitle {
+  margin: 0;
+  font-size: var(--text-title);
+  font-weight: 600;
+}

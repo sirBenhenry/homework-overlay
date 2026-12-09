@@ -3,6 +3,7 @@ import { addDays, fromIsoDate, toIsoDate } from '../../shared/dates.ts'
 import type { IsoDate, Lesson, Task, TimeOfDay } from '../../shared/types.ts'
 import styles from './Calendar.module.css'
 import { DatePicker } from './DatePicker.tsx'
+import { CalendarDetail } from './CalendarDetail.tsx'
 import {
   type LessonBlock,
   dayLabel,
@@ -17,6 +18,7 @@ import {
   toMinutes,
   weekendLabel,
 } from './calendarModel.ts'
+import { EditTimetableButton } from './EditTimetableButton.tsx'
 
 export interface CalendarProps {
   /** All tasks. The calendar picks the open ones due in the shown days. */
@@ -27,6 +29,11 @@ export interface CalendarProps {
   today?: IsoDate
   /** The current time. Without it the real current time is used. */
   now?: TimeOfDay
+  /** Opens the timetable editor supplied by the app. */
+  onEditTimetable?: () => void
+
+  /** Opens the calendar directly on this day when it mounts. */
+  initialDay?: IsoDate
 }
 
 /** Height of one Due chip and the gap between stacked chips, in px. */
@@ -47,30 +54,64 @@ function useClock(enabled: boolean): Date {
   return date
 }
 
-/** Two weeks, Monday to Sunday, with lessons and open tasks. Stores nothing itself. */
-export function Calendar({ tasks, lessons, today: todayProp, now: nowProp }: CalendarProps) {
+function weekOffsetFor(day: IsoDate, today: IsoDate) {
+  const target = fromIsoDate(mondayOf(day))
+  const current = fromIsoDate(mondayOf(today))
+  const millisecondsPerWeek = 7 * 24 * 60 * 60 * 1000
+
+  // A daylight-saving change can shift the gap between local Mondays by an hour.
+  return Math.round((target.getTime() - current.getTime()) / millisecondsPerWeek)
+}
+
+/** Shows lessons and open tasks in the week, day or weekend view. */
+export function Calendar({
+                           tasks,
+                           lessons,
+                           today: todayProp,
+                           now: nowProp,
+                           onEditTimetable,
+                           initialDay,
+                         }: CalendarProps) {
   const clock = useClock(todayProp === undefined || nowProp === undefined)
   const today = todayProp ?? toIsoDate(clock)
   const now = nowProp ?? `${String(clock.getHours()).padStart(2, '0')}:${String(clock.getMinutes()).padStart(2, '0')}`
 
   // The view is stored as a number of weeks away from the week of `today`,
   // so `Today` is simply 0 and the view follows when the day changes.
-  const [weekOffset, setWeekOffset] = useState(0)
+  // Keep the week position separate so browsing details does not change it.
+  const [weekOffset, setWeekOffset] = useState(() =>
+    initialDay ? weekOffsetFor(initialDay, today) : 0
+  )
+  const [selectedDay, setSelectedDay] = useState<IsoDate | null>(initialDay ?? null)
   const firstMonday = addDays(mondayOf(today), weekOffset * 7)
   const lastDay = addDays(firstMonday, 13)
   // Keep the opening button so the picker can return keyboard focus to it.
   const [pickerTrigger, setPickerTrigger] = useState<HTMLButtonElement | null>(null)
 
   function jumpToDay(day: IsoDate) {
-    const currentMonday = fromIsoDate(mondayOf(today))
-    const targetMonday = fromIsoDate(mondayOf(day))
-    const millisecondsPerWeek = 7 * 24 * 60 * 60 * 1000
-
-    // Local Mondays can be one hour apart from a whole number of weeks
-    // across a daylight-saving change. Rounding gives the calendar week offset.
-    const elapsed = targetMonday.getTime() - currentMonday.getTime()
-    setWeekOffset(Math.round(elapsed / millisecondsPerWeek))
+    setWeekOffset(weekOffsetFor(day, today))
     setPickerTrigger(null)
+  }
+
+  function openDay(day: IsoDate) {
+    // Reset the picker so it stays closed when returning to the week grid.
+    setPickerTrigger(null)
+    setSelectedDay(day)
+  }
+
+  if (selectedDay !== null) {
+    return (
+      <CalendarDetail
+        day={selectedDay}
+        today={today}
+        now={toMinutes(now)}
+        tasks={tasks}
+        lessons={lessons}
+        onSelectDay={setSelectedDay}
+        onBack={() => setSelectedDay(null)}
+        onEditTimetable={onEditTimetable}
+      />
+    )
   }
 
   return (
@@ -108,6 +149,7 @@ export function Calendar({ tasks, lessons, today: todayProp, now: nowProp }: Cal
         <button type="button" className={styles.todayButton} onClick={() => setWeekOffset(0)}>
           Today
         </button>
+        <EditTimetableButton onEdit={onEditTimetable} />
       </div>
 
       <div className={styles.headings}>
@@ -129,6 +171,7 @@ export function Calendar({ tasks, lessons, today: todayProp, now: nowProp }: Cal
             lessons={lessons}
             today={today}
             now={toMinutes(now)}
+            onSelectDay={openDay}
           />
         ))}
       </div>
@@ -143,9 +186,10 @@ interface WeekRowProps {
   today: IsoDate
   /** Minutes after midnight. */
   now: number
+  onSelectDay: (day: IsoDate) => void
 }
 
-function WeekRow({ monday, tasks, lessons, today, now }: WeekRowProps) {
+function WeekRow({ monday, tasks, lessons, today, now, onSelectDay }: WeekRowProps) {
   const weekdays = [0, 1, 2, 3, 4].map((i) => addDays(monday, i))
   const saturday = addDays(monday, 5)
   const dueByDay = weekdays.map((day) => openTasksDue(tasks, [day]))
@@ -178,10 +222,17 @@ function WeekRow({ monday, tasks, lessons, today, now }: WeekRowProps) {
           isToday={day === today}
           isPast={day < today}
           now={now}
+          onSelectDay={onSelectDay}
         />
       ))}
 
       <section className={styles.weekend} aria-label={`Sat–Sun ${weekendLabel(saturday)}`}>
+        <button
+          type="button"
+          className={styles.openCell}
+          aria-label={`Open weekend ${weekendLabel(saturday)}`}
+          onClick={() => onSelectDay(saturday)}
+        />
         <span className={styles.top}>Sat–Sun</span>
         <div className={styles.weekendMiddle}>
           {HOURS.map((hour) => (
@@ -212,15 +263,22 @@ interface DayCellProps {
   isPast: boolean
   /** Minutes after midnight. */
   now: number
+  onSelectDay: (day: IsoDate) => void
 }
 
-function DayCell({ day, blocks, due, isToday, isPast, now }: DayCellProps) {
+function DayCell({ day, blocks, due, isToday, isPast, now, onSelectDay }: DayCellProps) {
   const cellClass = [styles.day, isToday && styles.today, isPast && styles.past].filter(Boolean).join(' ')
   // The now line is only drawn while `now` is on the scale (08:00–17:00).
   const showNow = isToday && now >= SCALE_START && now <= SCALE_START + SCALE_LENGTH
 
   return (
     <section className={cellClass} aria-label={dayLabel(day)}>
+      <button
+        type="button"
+        className={styles.openCell}
+        aria-label={`Open ${dayLabel(day)}`}
+        onClick={() => onSelectDay(day)}
+      />
       <span className={styles.top}>
         <span>{dayLabel(day)}</span>
         {isToday && <span className={styles.badge}>TODAY</span>}
