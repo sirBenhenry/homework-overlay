@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react'
 import { addDays, fromIsoDate, weekdayOf } from '../../shared/dates.ts'
 import type { IsoDate, Lesson, Task } from '../../shared/types.ts'
 import { EditTimetableButton } from './EditTimetableButton.tsx'
@@ -162,6 +163,12 @@ function WeekendPanel({ day, tasks }: { day: IsoDate; tasks: Task[] }) {
 export function CalendarDetail({
   day, today, now, tasks, lessons, onSelectDay, onBack, onEditTimetable,
 }: CalendarDetailProps) {
+  const backButton = useRef<HTMLButtonElement>(null)
+  useEffect(() => {
+    // Move focus into the detail view when the opening cell is removed.
+    backButton.current?.focus()
+  }, [])
+
   const weekday = weekdayOf(day)
   const isWeekend = weekday >= 6
   // Saturday anchors the weekend even when the caller opens it on Sunday.
@@ -174,7 +181,7 @@ export function CalendarDetail({
   return (
     <div className={styles.calendar}>
       <div className={styles.toolbar}>
-        <button type="button" className={styles.backButton} onClick={onBack}>
+        <button type="button" ref={backButton} className={styles.backButton} onClick={onBack}>
           <span aria-hidden="true">← ▦</span>
           Back to weeks
         </button>

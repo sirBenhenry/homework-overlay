@@ -1,4 +1,5 @@
 import { fireEvent, render, screen, within } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
 import { expect, it, vi } from 'vitest'
 import { SAMPLE_LESSONS, SAMPLE_TASKS, SAMPLE_TODAY } from '../../shared/sampleData.ts'
 import { Calendar, type CalendarProps } from './index.ts'
@@ -83,4 +84,29 @@ it('offers Edit timetable when a callback is provided', () => {
 it('hides Edit timetable if there is no callback', () => {
   renderCalendar()
   expect(screen.queryByRole('button', { name: 'Edit timetable' })).toBeNull()
+})
+
+it('returns to the same weeks after today moves to a new week', () => {
+  const props = { tasks: SAMPLE_TASKS, lessons: SAMPLE_LESSONS, now: '11:10' }
+  const { rerender } = render(<Calendar {...props} today="2026-09-27" />)
+  click('Open Fri 25.09.')
+
+  // Simulate the calendar clock crossing from Sunday into Monday.
+  rerender(<Calendar {...props} today="2026-09-28" />)
+  click('Back to weeks')
+
+  expect(screen.getByRole('button', { name: 'Jump to a date' })).toHaveTextContent('21 Sep – 4 Oct 2026')
+})
+
+it('moves focus into details and back to the original cell after browsing', async () => {
+  const user = userEvent.setup()
+  renderCalendar()
+  screen.getByRole('button', { name: 'Open Fri 25.09.' }).focus()
+  await user.keyboard('{Enter}')
+
+  expect(screen.getByRole('button', { name: 'Back to weeks' })).toHaveFocus()
+  await user.click(screen.getByRole('button', { name: 'Next day' }))
+  await user.click(screen.getByRole('button', { name: 'Back to weeks' }))
+
+  expect(screen.getByRole('button', { name: 'Open Fri 25.09.' })).toHaveFocus()
 })
