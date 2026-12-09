@@ -33,6 +33,8 @@ export interface DesktopBridge {
   storage: {
     read(key: string): string | null
     write(key: string, value: string): void
+    /** Every key that has saved data, for the backup. In the browser only keys that start with `homework-overlay.`. */
+    keys(): string[]
   }
 
   /**
@@ -44,6 +46,12 @@ export interface DesktopBridge {
 
   /** Starts the app in the background when the user logs in, or stops doing so. */
   setStartWithComputer(enabled: boolean): Promise<void>
+
+  /**
+   * Hides the overlay. The app keeps running in the background, and the shortcut
+   * shows it again. The frame calls this when the user presses Esc and no part used it.
+   */
+  hideWindow(): void
 
   /** Shows a system notification. */
   notify(notification: DesktopNotification): void
@@ -85,6 +93,14 @@ export const browserStandIn: DesktopBridge = {
         // Storage full or blocked: the part keeps its data in memory.
       }
     },
+    keys() {
+      try {
+        // The preview page shares localStorage with anything else on localhost.
+        return Object.keys(localStorage).filter((key) => key.startsWith('homework-overlay.'))
+      } catch {
+        return []
+      }
+    },
   },
   async setShortcut(accelerator) {
     console.info(`[desktop stand-in] shortcut ${accelerator}`)
@@ -92,6 +108,9 @@ export const browserStandIn: DesktopBridge = {
   },
   async setStartWithComputer(enabled) {
     console.info(`[desktop stand-in] start with computer: ${enabled ? 'on' : 'off'}`)
+  },
+  hideWindow() {
+    console.info('[desktop stand-in] hide the overlay')
   },
   notify(notification) {
     console.info(`[desktop stand-in] notification: ${notification.title} – ${notification.body}`)

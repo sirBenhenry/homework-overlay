@@ -14,7 +14,8 @@ describe('desktop', () => {
     await expect(browserStandIn.setShortcut('Control+Shift+H')).resolves.toBe(true)
     await expect(browserStandIn.openTextFile()).resolves.toBeNull()
     browserStandIn.notify({ title: 'Due tomorrow', body: 'Exercise 2' })
-    expect(info).toHaveBeenCalledTimes(3)
+    browserStandIn.hideWindow()
+    expect(info).toHaveBeenCalledTimes(4)
     info.mockRestore()
   })
 })
@@ -28,5 +29,14 @@ describe('storage', () => {
     saveData('homework-overlay.example', '{"a":1}')
     expect(loadData('homework-overlay.example')).toBe('{"a":1}')
     expect(localStorage.getItem('homework-overlay.example')).toBe('{"a":1}')
+  })
+})
+
+describe('storage keys', () => {
+  it('lists only the app\'s own keys on the preview page', () => {
+    localStorage.setItem('homework-overlay.tasks', '[]')
+    localStorage.setItem('someone-else', 'x')
+    expect(browserStandIn.storage.keys()).toContain('homework-overlay.tasks')
+    expect(browserStandIn.storage.keys()).not.toContain('someone-else')
   })
 })
