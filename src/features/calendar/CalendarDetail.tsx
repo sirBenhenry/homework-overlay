@@ -20,6 +20,7 @@ interface CalendarDetailProps {
 const fullDate = new Intl.DateTimeFormat('en-GB', { dateStyle: 'full' })
 const monthName = new Intl.DateTimeFormat('en-GB', { month: 'long' })
 
+/** Formats a local calendar date for task cards and weekend headings. */
 function shortDate(day: IsoDate, weekday: 'short' | 'long') {
   const [, month, date] = day.split('-')
   const name = fromIsoDate(day).toLocaleDateString('en-GB', { weekday })
@@ -45,6 +46,7 @@ function Schedule({ lessons, until, now }: { lessons: Lesson[]; until: number; n
   const end = until * 60
   // Both views start at 08:00 but the weekend uses a longer time scale.
   const position = (minutes: number) => (minutes - SCALE_START) / (end - SCALE_START) * 100
+  // Include the final hour label at the bottom edge of the scale.
   const hours = Array.from({ length: until - 7 }, (_, index) => index + 8)
 
   return (
@@ -89,6 +91,7 @@ function TaskCards({ tasks, today }: { tasks: Task[]; today: IsoDate }) {
   return (
     <ul className={detail.taskCards}>
       {tasks.map(task => {
+        // Relative labels use the calendar's today value, even when browsing another day.
         let label = shortDate(task.due, 'short')
         if (task.due === today) label = 'Today'
         else if (task.due === addDays(today, 1)) label = 'Tomorrow'
@@ -106,6 +109,7 @@ function TaskCards({ tasks, today }: { tasks: Task[]; today: IsoDate }) {
 
 function DayPanels({ day, today, now, tasks, lessons }: Pick<CalendarDetailProps, 'day' | 'today' | 'now' | 'tasks' | 'lessons'>) {
   const due = openTasksDue(tasks, [day])
+  // Sort the filtered copy before taking five so the task store keeps its own order.
   const coming = tasks
     .filter(task => !task.done && task.due > day)
     .sort((first, second) => first.due.localeCompare(second.due))
@@ -156,12 +160,13 @@ function WeekendPanel({ day, tasks }: { day: IsoDate; tasks: Task[] }) {
 }
 
 export function CalendarDetail({
-                                 day, today, now, tasks, lessons, onSelectDay, onBack, onEditTimetable,
-                               }: CalendarDetailProps) {
+  day, today, now, tasks, lessons, onSelectDay, onBack, onEditTimetable,
+}: CalendarDetailProps) {
   const weekday = weekdayOf(day)
   const isWeekend = weekday >= 6
   // Saturday anchors the weekend even when the caller opens it on Sunday.
   const anchor = weekday === 7 ? addDays(day, -1) : day
+  // Day arrows can enter a weekend from Friday or Monday. Weekend arrows move by a full week.
   const step = isWeekend ? 7 : 1
   const unit = isWeekend ? 'weekend' : 'day'
   const title = isWeekend ? weekendTitle(anchor) : fullDate.format(fromIsoDate(day))

@@ -54,6 +54,7 @@ function useClock(enabled: boolean): Date {
   return date
 }
 
+/** Converts a picked date to the offset used by the week arrows and Today. */
 function weekOffsetFor(day: IsoDate, today: IsoDate) {
   const target = fromIsoDate(mondayOf(day))
   const current = fromIsoDate(mondayOf(today))
@@ -65,13 +66,13 @@ function weekOffsetFor(day: IsoDate, today: IsoDate) {
 
 /** Shows lessons and open tasks in the week, day or weekend view. */
 export function Calendar({
-                           tasks,
-                           lessons,
-                           today: todayProp,
-                           now: nowProp,
-                           onEditTimetable,
-                           initialDay,
-                         }: CalendarProps) {
+  tasks,
+  lessons,
+  today: todayProp,
+  now: nowProp,
+  onEditTimetable,
+  initialDay,
+}: CalendarProps) {
   const clock = useClock(todayProp === undefined || nowProp === undefined)
   const today = todayProp ?? toIsoDate(clock)
   const now = nowProp ?? `${String(clock.getHours()).padStart(2, '0')}:${String(clock.getMinutes()).padStart(2, '0')}`
@@ -99,6 +100,7 @@ export function Calendar({
     setSelectedDay(day)
   }
 
+  // Detail navigation changes only the selected day, so Back restores the same week grid.
   if (selectedDay !== null) {
     return (
       <CalendarDetail
@@ -226,6 +228,7 @@ function WeekRow({ monday, tasks, lessons, today, now, onSelectDay }: WeekRowPro
         />
       ))}
 
+      {/* Open the weekend on Saturday, the shared anchor for both days. */}
       <section className={styles.weekend} aria-label={`Sat–Sun ${weekendLabel(saturday)}`}>
         <button
           type="button"
