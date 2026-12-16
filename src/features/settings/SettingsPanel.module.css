@@ -156,3 +156,22 @@
 .resetOutline:hover {
   background: var(--color-fill-subtle);
 }
+
+/* Reminder dropdown matching the existing settings controls. */
+.reminderSelect {
+  height: 36px;
+  padding: 0 10px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-s);
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font);
+  font-size: var(--text-m);
+  cursor: pointer;
+}
+
+/* Highlight the dropdown during keyboard navigation. */
+.reminderSelect:focus-visible {
+  outline: 2px solid var(--color-border-strong);
+  outline-offset: 2px;
+}

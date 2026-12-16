@@ -32,6 +32,7 @@ it('keeps valid fields and defaults the others when storage is partly valid', as
   expect(result.current.settings).toEqual({
     shortcut: DEFAULT_SETTINGS.shortcut,
     startWithComputer: true,
+    reminders: 'dayBefore',
   })
 })
 
@@ -45,6 +46,7 @@ it('updateSettings changes one field, keeps the others and survives a reload', a
   expect(first.result.current.settings).toEqual({
     shortcut: DEFAULT_SETTINGS.shortcut,
     startWithComputer: true,
+    reminders: 'dayBefore',
   })
   first.unmount()
 
@@ -52,6 +54,7 @@ it('updateSettings changes one field, keeps the others and survives a reload', a
   expect(reopened.result.current.settings).toEqual({
     shortcut: DEFAULT_SETTINGS.shortcut,
     startWithComputer: true,
+    reminders: 'dayBefore',
   })
 })
 
@@ -65,6 +68,7 @@ it('resetSettings brings back the defaults and leaves tasks alone', async () => 
   expect(result.current.settings).toEqual({
     shortcut: 'Alt+F12',
     startWithComputer: true,
+    reminders: 'dayBefore',
   })
 
   act(() => {
@@ -90,4 +94,31 @@ it('updates every consumer when one changes a setting', async () => {
 
   expect(left.result.current.settings.shortcut).toBe('Control+K')
   expect(right.result.current.settings.shortcut).toBe('Control+K')
+})
+
+it('saves reminder preferences and restores the default on reset', async () => {
+  const first = await openSettings()
+
+  // Change the reminder preference.
+  act(() => {
+    first.result.current.updateSettings({
+      reminders: 'morning',
+    })
+  })
+
+  expect(first.result.current.settings.reminders).toBe('morning')
+
+  first.unmount()
+
+  // Simulate restarting the application.
+  const reopened = await openSettings()
+
+  expect(reopened.result.current.settings.reminders).toBe('morning')
+
+  // Reset must also restore the reminder preference.
+  act(() => {
+    reopened.result.current.resetSettings()
+  })
+
+  expect(reopened.result.current.settings.reminders).toBe('dayBefore')
 })

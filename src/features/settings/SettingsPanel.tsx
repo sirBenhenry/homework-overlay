@@ -6,7 +6,7 @@ export interface SettingsPanelProps {
   settings: Settings
   onChange: (change: Partial<Settings>) => void
   onReset: () => void
-  /** Without this callback the "School" group is not shown. */
+  /** Show the timetable editor button when a callback is provided. */
   onEditTimetable?: () => void
   /** Without this node the "Abbreviations" group is not shown. */
   abbreviations?: ReactNode
@@ -123,20 +123,55 @@ export function SettingsPanel({
           </div>
         </section>
 
-        {onEditTimetable !== undefined && (
-          <section className={styles.group} aria-label="School">
-            <h2 className={styles.groupHeading}>School</h2>
+        {/* Reminder settings are always available. */}
+        <section className={styles.group} aria-label="School">
+          <h2 className={styles.groupHeading}>School</h2>
+
+          {/* Only show the timetable row when the editor is available. */}
+          {onEditTimetable !== undefined && (
             <div className={styles.row}>
               <span className={styles.rowText}>
                 <span className={styles.rowName}>Timetable</span>
-                <span className={styles.rowDescription}>Subjects, rooms and lesson times</span>
+                <span className={styles.rowDescription}>
+                  Subjects, rooms and lesson times
+                </span>
               </span>
-              <button type="button" className={styles.button} onClick={onEditTimetable}>
+
+              <button
+                type="button"
+                className={styles.button}
+                onClick={onEditTimetable}
+              >
                 Edit timetable
               </button>
             </div>
-          </section>
-        )}
+          )}
+
+          {/* Let the user choose when task reminders are sent. */}
+          <div className={styles.row}>
+            <span className={styles.rowText}>
+              <span className={styles.rowName}>Reminders</span>
+              <span className={styles.rowDescription}>
+                When to remind about tasks due
+              </span>
+            </span>
+
+            <select
+              className={styles.reminderSelect}
+              aria-label="Reminder time"
+              value={settings.reminders}
+              onChange={(event) => {
+                // The dropdown only contains supported reminder options.
+                const reminders = event.target.value as Settings['reminders']
+                onChange({ reminders })
+              }}
+            >
+              <option value="dayBefore">Day before, 18:00</option>
+              <option value="morning">Morning of, 07:00</option>
+              <option value="off">Off</option>
+            </select>
+          </div>
+        </section>
 
         {abbreviations !== undefined && (
           <section className={styles.group} aria-label="Abbreviations">
@@ -149,7 +184,7 @@ export function SettingsPanel({
           {confirmingReset ? (
             <>
               <p className={styles.resetQuestion}>
-                Reset the shortcut and &quot;Start with computer&quot; to their defaults?
+                Reset the shortcut, &quot;Start with computer&quot; and reminders to their defaults?
               </p>
               <button
                 type="button"

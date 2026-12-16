@@ -28,20 +28,52 @@ it.each([
 })
 
 it('settingsFromUnknown keeps valid fields and defaults the rest', () => {
-  expect(settingsFromUnknown({ shortcut: 'Alt+F1', startWithComputer: true })).toEqual({
+  // Older settings without reminders receive the default value.
+  expect(settingsFromUnknown({
     shortcut: 'Alt+F1',
     startWithComputer: true,
+  })).toEqual({
+    shortcut: 'Alt+F1',
+    startWithComputer: true,
+    reminders: 'dayBefore',
   })
-  expect(settingsFromUnknown({ shortcut: 'nope', startWithComputer: true })).toEqual({
+
+  expect(settingsFromUnknown({
+    shortcut: 'nope',
+    startWithComputer: true,
+  })).toEqual({
     shortcut: 'Control+Shift+H',
     startWithComputer: true,
+    reminders: 'dayBefore',
   })
+
   expect(settingsFromUnknown({ shortcut: 'Control+K' })).toEqual({
     shortcut: 'Control+K',
     startWithComputer: false,
+    reminders: 'dayBefore',
   })
+
   expect(settingsFromUnknown(null)).toEqual({
     shortcut: 'Control+Shift+H',
     startWithComputer: false,
+    reminders: 'dayBefore',
   })
+})
+
+// Check that supported reminder preferences are preserved.
+it.each(['dayBefore', 'morning', 'off'])(
+  'accepts the reminder setting %s',
+  (reminders) => {
+    const settings = settingsFromUnknown({ reminders })
+    expect(settings.reminders).toBe(reminders)
+  }
+)
+
+// Invalid stored values should fall back to the default.
+it('uses the default reminder for invalid values', () => {
+  const settings = settingsFromUnknown({
+    reminders: 'invalid',
+  })
+
+  expect(settings.reminders).toBe('dayBefore')
 })
