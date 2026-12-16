@@ -175,3 +175,66 @@
   outline: 2px solid var(--color-border-strong);
   outline-offset: 2px;
 }
+
+/* Expanded About section inside the General settings group. */
+.aboutBody {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 16px;
+  border-top: 1px solid var(--color-line);
+}
+
+/* Keep each heading close to its corresponding description. */
+.aboutBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.aboutBlock strong {
+  font-size: var(--text-l);
+  font-weight: 600;
+}
+
+.aboutBlock p {
+  margin: 0;
+}
+
+.aboutBlock p:not(.rowDescription):not(.backupMessage) {
+  font-size: var(--text-m);
+}
+
+.version {
+  color: var(--color-text-muted);
+  font-size: var(--text-m);
+}
+
+/* Keep backup actions together and allow wrapping on narrow screens. */
+.backupButtons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+/* Prevent repeated actions while a file dialog is open. */
+.backupButtons button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Confirmation displayed before replacing existing application data. */
+.importConfirmation {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+/* Display feedback after a backup operation. */
+.backupMessage {
+  font-size: var(--text-s);
+  color: var(--color-text-muted);
+}

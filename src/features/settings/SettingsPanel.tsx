@@ -1,6 +1,7 @@
 import { type MouseEvent, type ReactNode, useEffect, useState } from 'react'
 import { formatShortcut, shortcutFromKeyboardEvent, type Settings } from './settings.ts'
 import styles from './SettingsPanel.module.css'
+import { AboutSection } from './AboutSection.tsx'
 
 export interface SettingsPanelProps {
   settings: Settings
@@ -172,7 +173,8 @@ export function SettingsPanel({
             </select>
           </div>
         </section>
-
+        {/* Application information, feedback and data backups. */}
+        <AboutSection />
         {abbreviations !== undefined && (
           <section className={styles.group} aria-label="Abbreviations">
             <h2 className={styles.groupHeading}>Abbreviations</h2>
