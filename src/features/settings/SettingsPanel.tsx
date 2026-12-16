@@ -11,6 +11,8 @@ export interface SettingsPanelProps {
   onEditTimetable?: () => void
   /** Without this node the "Abbreviations" group is not shown. */
   abbreviations?: ReactNode
+  /** Indicates whether the operating system rejected the shortcut. */
+  shortcutRefused?: boolean
 }
 
 /**
@@ -19,12 +21,13 @@ export interface SettingsPanelProps {
  * and reports through the callbacks.
  */
 export function SettingsPanel({
-  settings,
-  onChange,
-  onReset,
-  onEditTimetable,
-  abbreviations,
-}: SettingsPanelProps) {
+                                settings,
+                                onChange,
+                                onReset,
+                                onEditTimetable,
+                                abbreviations,
+                                shortcutRefused = false,
+                              }: SettingsPanelProps) {
   const [recording, setRecording] = useState(false)
   const [confirmingReset, setConfirmingReset] = useState(false)
 
@@ -84,6 +87,13 @@ export function SettingsPanel({
         <section className={styles.group} aria-label="Overlay">
           <h2 className={styles.groupHeading}>Overlay</h2>
 
+          {/* Explain why the selected shortcut could not be registered. */}
+          {shortcutRefused && (
+            <p className={styles.shortcutWarning} role="alert">
+              This key combination is used by another program.
+              Pick another one.
+            </p>
+          )}
           <div className={styles.row}>
             <span className={styles.rowText}>
               <span className={styles.rowName}>Open / close shortcut</span>
@@ -182,7 +192,16 @@ export function SettingsPanel({
           </section>
         )}
 
-        <div className={styles.resetRow}>
+        <div
+          className={styles.resetRow}
+          onKeyDown={(event) => {
+            // Cancel the reset without hiding the entire overlay.
+            if (event.key === 'Escape' && confirmingReset) {
+              event.preventDefault()
+              setConfirmingReset(false)
+            }
+          }}
+        >
           {confirmingReset ? (
             <>
               <p className={styles.resetQuestion}>
@@ -191,6 +210,7 @@ export function SettingsPanel({
               <button
                 type="button"
                 className={styles.button}
+                autoFocus
                 onClick={() => setConfirmingReset(false)}
               >
                 Cancel

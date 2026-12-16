@@ -1,4 +1,4 @@
-import { SettingsPanel, useSettings } from './index.ts'
+import { SettingsPanel, useSettings, useApplySettings } from './index.ts'
 import { reminderFor } from './useReminders.ts'
 import { desktop } from '../../shared/desktop.ts'
 import { SAMPLE_TASKS } from '../../shared/sampleData.ts'
@@ -9,6 +9,8 @@ import { SAMPLE_TASKS } from '../../shared/sampleData.ts'
  */
 export default function Preview() {
   const { settings, updateSettings, resetSettings } = useSettings()
+  // Apply desktop preferences and track rejected shortcuts.
+  const { shortcutRefused } = useApplySettings(settings)
 
   /**
    * Simulate a scheduled reminder using the sample tasks.
@@ -43,6 +45,7 @@ export default function Preview() {
           settings={settings}
           onChange={updateSettings}
           onReset={resetSettings}
+          shortcutRefused={shortcutRefused}
           onEditTimetable={() => console.log('edit timetable')}
           abbreviations={
             <div

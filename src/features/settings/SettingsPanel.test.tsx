@@ -172,3 +172,19 @@ it('changes reminder preferences through the dropdown', async () => {
     reminders: 'off',
   })
 })
+
+it('shows a warning when the shortcut is refused', () => {
+  // Simulate the operating system rejecting the shortcut.
+  render(
+    <SettingsPanel
+      settings={DEFAULT_SETTINGS}
+      onChange={vi.fn()}
+      onReset={vi.fn()}
+      shortcutRefused={true}
+    />
+  )
+
+  expect(screen.getByRole('alert')).toHaveTextContent(
+    'This key combination is used by another program. Pick another one.'
+  )
+})
