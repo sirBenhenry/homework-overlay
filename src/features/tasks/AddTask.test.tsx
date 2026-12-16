@@ -1,5 +1,5 @@
-import { fireEvent, render, screen, within } from '@testing-library/react'
-import { expect, it, vi } from 'vitest'
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
+import { describe, expect, it, vi } from 'vitest'
 import type { ParseTaskInput } from '../../shared/types'
 import { AddTask } from './index'
 import userEvent from '@testing-library/user-event'
@@ -72,6 +72,8 @@ it('saves the edited fields and clears the quick-add input', () => {
     time: '08:20',
     notes: 'Bring the worksheet',
     typed,
+    // Since sprint 2 the dialog also reports the Repeat field.
+    repeat: null,
   })
   expect(screen.queryByRole('dialog')).toBeNull()
   expect(screen.getByRole('textbox', { name: 'Add task' })).toHaveProperty('value', '')
@@ -175,4 +177,76 @@ it('opens the dialog on Enter and fills the fields from the parsed draft', async
   expect(dialog.getByLabelText('Time')).toHaveProperty('value', '08:20')
   expect(dialog.getByLabelText('Notes')).toHaveProperty('value', 'Bring the workbook')
   expect(dialog.getByText('eng ex.2 tomorrow')).toBeTruthy()
+})
+
+describe('Repeat field', () => {
+  function openDialog(onAdd = vi.fn()) {
+    render(<AddTask parse={plainParse} subjects={[]} onAdd={onAdd} />)
+    fireEvent.change(screen.getByRole('textbox', { name: 'Add task' }), {
+      target: { value: 'Learn vocabulary' },
+    })
+    fireEvent.click(screen.getByRole('button', { name: /enter/i }))
+    const dialog = within(screen.getByRole('dialog', { name: 'New task' }))
+    fireEvent.change(dialog.getByLabelText('Due'), { target: { value: '2026-09-24' } })
+    return { dialog, onAdd }
+  }
+
+  it('starts with Does not repeat and shows Until only for a repeating task', () => {
+    const { dialog } = openDialog()
+
+    const repeat = dialog.getByRole('combobox', { name: 'Repeat' })
+    expect(repeat).toHaveProperty('value', '')
+    expect(within(repeat).getAllByRole('option').map(option => option.textContent)).toEqual([
+      'Does not repeat',
+      'Every day',
+      'Every school day (Mon–Fri)',
+      'Every week',
+    ])
+    expect(dialog.queryByLabelText('Repeat until')).toBeNull()
+
+    fireEvent.change(repeat, { target: { value: 'week' } })
+    expect(dialog.getByLabelText('Repeat until')).toHaveProperty('value', '')
+  })
+
+  it('passes the rule with its end day to onAdd', () => {
+    const { dialog, onAdd } = openDialog()
+
+    fireEvent.change(dialog.getByLabelText('Repeat'), { target: { value: 'weekdays' } })
+    fireEvent.change(dialog.getByLabelText('Repeat until'), { target: { value: '2026-12-18' } })
+    fireEvent.click(dialog.getByRole('button', { name: 'Save task' }))
+
+    expect(onAdd).toHaveBeenCalledWith(expect.objectContaining({
+      repeat: { every: 'weekdays', until: '2026-12-18' },
+    }))
+  })
+
+  it('passes a rule without an end as until null, and null after going back', () => {
+    const first = openDialog()
+    fireEvent.change(first.dialog.getByLabelText('Repeat'), { target: { value: 'day' } })
+    fireEvent.click(first.dialog.getByRole('button', { name: 'Save task' }))
+    expect(first.onAdd).toHaveBeenCalledWith(expect.objectContaining({
+      repeat: { every: 'day', until: null },
+    }))
+    cleanup()
+
+    const second = openDialog()
+    fireEvent.change(second.dialog.getByLabelText('Repeat'), { target: { value: 'day' } })
+    fireEvent.change(second.dialog.getByLabelText('Repeat until'), { target: { value: '2026-12-18' } })
+    fireEvent.change(second.dialog.getByLabelText('Repeat'), { target: { value: '' } })
+    fireEvent.click(second.dialog.getByRole('button', { name: 'Save task' }))
+    expect(second.onAdd).toHaveBeenCalledWith(expect.objectContaining({ repeat: null }))
+  })
+})
+
+it('marks Esc as used, so the app frame keeps the overlay open', () => {
+  render(<AddTask parse={plainParse} subjects={[]} onAdd={vi.fn()} />)
+  fireEvent.change(screen.getByRole('textbox', { name: 'Add task' }), {
+    target: { value: 'Exercise 2' },
+  })
+  fireEvent.click(screen.getByRole('button', { name: /enter/i }))
+
+  const title = screen.getByRole('textbox', { name: 'Title' })
+  // fireEvent returns false when the event was cancelled with preventDefault().
+  expect(fireEvent.keyDown(title, { key: 'Escape' })).toBe(false)
+  expect(screen.queryByRole('dialog')).toBeNull()
 })

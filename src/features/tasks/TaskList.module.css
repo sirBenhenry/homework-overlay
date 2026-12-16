@@ -62,44 +62,27 @@
   white-space: nowrap;
 }
 
-.panel p {
-  margin: 0;
-  color: var(--color-text-muted);
-}
-
-.board li > button:last-child {
-  flex-direction: row;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-}
-
-.rowText {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  min-width: 0;
-}
-
-.rowText > span {
-  font-size: var(--text-l);
-  font-weight: 500;
-}
-
-.rowDate {
+/* The overdue badge stands where the date would be, and the date follows 6 px after it. */
+.overdue {
   flex-shrink: 0;
-  font-size: var(--text-s);
+  margin-left: auto;
+  padding: 2px 6px;
+  border-radius: var(--radius-xs);
+  background: var(--color-text);
+  color: var(--color-bg);
+  font-size: var(--text-xs);
+  font-weight: 600;
   white-space: nowrap;
 }
 
-.board li[data-closed='true'] .rowDate {
-  color: var(--color-text-muted);
+.overdue + time {
+  margin-left: 6px;
+  padding-left: 0;
 }
 
-.board li[data-closed='true'] > button:first-child {
-  background: var(--color-text);
-  color: var(--color-bg);
-  font-size: 11px;
+.panel p {
+  margin: 0;
+  color: var(--color-text-muted);
 }
 
 .heading {

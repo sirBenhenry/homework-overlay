@@ -1,6 +1,7 @@
 import { useState } from 'react'
-import type { NewTask, ParseTaskInput, TaskDraft } from '../../shared/types'
+import type { NewTask, ParseTaskInput, Repeat, TaskDraft } from '../../shared/types'
 import styles from './AddTask.module.css'
+import { RepeatFields } from './RepeatFields'
 
 interface AddTaskProps {
   parse: ParseTaskInput
@@ -11,6 +12,8 @@ interface AddTaskProps {
 export function AddTask({ parse, subjects, onAdd }: AddTaskProps) {
   const [text, setText] = useState('')
   const [draft, setDraft] = useState<TaskDraft | null>(null)
+  // The rule from the Repeat field. A draft from the parser never repeats.
+  const [repeat, setRepeat] = useState<Repeat | null>(null)
 
   if (draft === null) {
     return (
@@ -18,7 +21,10 @@ export function AddTask({ parse, subjects, onAdd }: AddTaskProps) {
         className={styles.quickAdd}
         onSubmit={(event) => {
           event.preventDefault()
-          if (text.trim()) setDraft(parse(text))
+          if (text.trim()) {
+            setDraft(parse(text))
+            setRepeat(null)
+          }
         }}
       >
         <label>
@@ -43,7 +49,11 @@ export function AddTask({ parse, subjects, onAdd }: AddTaskProps) {
       role="dialog"
       aria-label="New task"
       onKeyDown={(event) => {
-        if (event.key === 'Escape') setDraft(null)
+        if (event.key === 'Escape') {
+          // Tell the app frame that Esc was used here, so it keeps the overlay open.
+          event.preventDefault()
+          setDraft(null)
+        }
       }}
     >
       <h2>New task</h2>
@@ -54,7 +64,7 @@ export function AddTask({ parse, subjects, onAdd }: AddTaskProps) {
           event.preventDefault()
           if (!title || !draft.due) return
 
-          onAdd({ ...draft, title, due: draft.due })
+          onAdd({ ...draft, title, due: draft.due, repeat })
           setText('')
           setDraft(null)
         }}
@@ -101,7 +111,7 @@ export function AddTask({ parse, subjects, onAdd }: AddTaskProps) {
   </span>
         </label>
 
-        <label>
+        <label className={styles.notesField}>
           Notes
           <input
             placeholder="Optional"
@@ -109,6 +119,8 @@ export function AddTask({ parse, subjects, onAdd }: AddTaskProps) {
             onChange={(event) => setDraft({ ...draft, notes: event.target.value })}
           />
         </label>
+
+        <RepeatFields value={repeat} onChange={setRepeat} />
 
         <div className={styles.actions}>
           <button type="button" onClick={() => setDraft(null)}>Cancel</button>

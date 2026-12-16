@@ -1,52 +1,76 @@
-import { useState } from 'react'
-import { SAMPLE_SUBJECTS, SAMPLE_TASKS, SAMPLE_TODAY } from '../../shared/sampleData'
-import type { ParseTaskInput } from '../../shared/types'
-import { AddTask, TaskBoard, TaskList, useTasks } from './index'
+import { SAMPLE_TASKS } from '../../shared/sampleData'
+import { addDays, todayIso } from '../../shared/dates'
+import { TaskBoard, useTasks } from './index'
 import styles from './Preview.module.css'
 
-const plainParse: ParseTaskInput = (text) => ({
-  title: text.trim(),
-  subject: null,
-  due: null,
-  time: null,
-  notes: '',
-  typed: text,
-})
-
+/** The Tasks page at its app content size, with controls to load useful demo data. */
 export default function Preview() {
-  const { tasks, addTask } = useTasks()
-  const [sampleTasks, setSampleTasks] = useState(SAMPLE_TASKS)
+  const { tasks, addTask, setDone, updateTask, deleteTask } = useTasks()
+  const today = todayIso()
 
-  function setSampleDone(id: string, done: boolean) {
-    const doneAt = done ? new Date().toISOString() : null
+  /** The sample due dates follow today, so the wireframe's first task stays due tomorrow. */
+  function addSampleTasks() {
+    const shift = (day: string) =>
+      addDays(today, Math.round((Date.parse(day) - Date.parse(SAMPLE_TASKS[0].due)) / 86_400_000) + 1)
 
-    setSampleTasks(previous =>
-      previous.map(task =>
-        task.id === id && task.done !== done
-          ? { ...task, done, doneAt }
-          : task
-      )
-    )
+    for (const task of SAMPLE_TASKS) {
+      const id = addTask({ ...task, due: shift(task.due), repeat: null }).id
+      if (task.done) setDone(id, true)
+    }
+  }
+
+  function addOverdueTask() {
+    addTask({
+      title: 'Overdue worksheet',
+      subject: 'Mathe',
+      due: addDays(today, -3),
+      time: null,
+      notes: 'Should have been done three days ago.',
+      typed: 'math overdue worksheet',
+      repeat: null,
+    })
+  }
+
+  function addRepeatingTask() {
+    addTask({
+      title: 'Learn vocabulary',
+      subject: 'Französisch',
+      due: addDays(today, -2),
+      time: '18:00',
+      notes: 'Unit 4, up to page 52',
+      typed: 'fr vocab every day',
+      repeat: { every: 'day', until: addDays(today, 5) },
+    })
+  }
+
+  function resetPreview() {
+    // Preview tasks use the same local task store as the app, so make reset explicit.
+    for (const task of tasks) deleteTask(task.id)
   }
 
   return (
-    <>
-      <div className={styles.preview}>
-        <TaskList tasks={tasks} />
-        <AddTask
-          parse={plainParse}
-          subjects={SAMPLE_SUBJECTS}
-          onAdd={addTask}
-        />
+    <main className={styles.page}>
+      <div className={styles.toolbar} aria-label="Preview controls">
+        <p>Select a task to see its details, then try Edit or Delete.</p>
+        <div className={styles.tools}>
+          <button type="button" onClick={addSampleTasks}>Add sample tasks</button>
+          <button type="button" onClick={addOverdueTask}>Add overdue task</button>
+          <button type="button" onClick={addRepeatingTask}>Add repeating task</button>
+          <button type="button" onClick={resetPreview} disabled={tasks.length === 0}>Clear preview tasks</button>
+        </div>
       </div>
 
       <div className={styles.boardPreview}>
         <TaskBoard
-          tasks={sampleTasks}
-          today={SAMPLE_TODAY}
-          onSetDone={setSampleDone}
+          tasks={tasks}
+          onSetDone={setDone}
+          today={today}
+          subjects={['Mathe', 'Englisch', 'Deutsch', 'Französisch', 'Informatik', 'Wirtschaft', 'Sport']}
+          onUpdate={updateTask}
+          onDelete={deleteTask}
+          onShowInCalendar={(day) => console.log('show', day)}
         />
       </div>
-    </>
+    </main>
   )
 }
