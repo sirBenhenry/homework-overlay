@@ -54,3 +54,27 @@ it('shows All tasks only when onShowAll is provided and calls it on click', () =
 
   expect(onShowAll).toHaveBeenCalledTimes(1)
 })
+
+it('marks an overdue task, lists it first, and does not mark a task due today', () => {
+  const base = SAMPLE_TASKS[0]
+  const tasks = [
+    { ...base, id: 'today', title: 'Due today', due: SAMPLE_TODAY },
+    { ...base, id: 'late', title: 'Overdue task', due: '2026-09-21' },
+    { ...base, id: 'done', title: 'Done late', due: '2026-09-20', done: true, doneAt: '2026-09-22T08:00:00.000Z' },
+  ]
+
+  render(<TaskList tasks={tasks} today={SAMPLE_TODAY} />)
+
+  const rows = screen.getAllByRole('listitem')
+  expect(rows).toHaveLength(2)
+
+  const overdue = within(rows[0])
+  expect(overdue.getByText('Overdue task')).toBeInTheDocument()
+  expect(overdue.getByText('Overdue')).toBeInTheDocument()
+  // The date stays, written as for any other day.
+  expect(overdue.getByText('Mon 21.09.')).toBeInTheDocument()
+
+  const today = within(rows[1])
+  expect(today.getByText('Today')).toBeInTheDocument()
+  expect(today.queryByText('Overdue')).toBeNull()
+})

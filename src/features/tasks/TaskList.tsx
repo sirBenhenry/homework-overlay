@@ -1,6 +1,7 @@
 import { addDays, todayIso, weekdayOf } from '../../shared/dates'
 import type { IsoDate, Task } from '../../shared/types'
 import styles from './TaskList.module.css'
+import { isOverdue } from './taskRules'
 
 interface TaskListProps {
   tasks: Task[]
@@ -21,6 +22,7 @@ function formatDue(due: IsoDate, today: IsoDate): string {
 }
 
 export function TaskList({ tasks, today = todayIso(), onShowAll }: TaskListProps) {
+  // Sorted by due day, so overdue tasks always come first.
   const openTasks = tasks
     .filter((task) => !task.done)
     .sort((a, b) =>
@@ -46,6 +48,8 @@ export function TaskList({ tasks, today = todayIso(), onShowAll }: TaskListProps
             <li key={task.id}>
               <span>{task.title}</span>
               {task.subject && <span>{task.subject}</span>}
+              {/* An overdue task gets a badge in front of its date. */}
+              {isOverdue(task, today) && <strong className={styles.overdue}>Overdue</strong>}
               <time dateTime={task.due}>{formatDue(task.due, today)}</time>
             </li>
           ))}

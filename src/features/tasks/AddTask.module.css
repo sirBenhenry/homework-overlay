@@ -114,7 +114,7 @@
   grid-column: 1 / -1;
   display: grid;
   grid-template-columns: 56px minmax(0, 1fr) 60px minmax(0, 1fr);
-  grid-template-rows: repeat(3, 40px) minmax(44px, 1fr);
+  grid-template-rows: repeat(4, 40px) minmax(44px, 1fr);
   gap: 10px 12px;
 }
 
@@ -126,11 +126,12 @@
   font-size: var(--text-m);
 }
 
-.dialog label:last-of-type {
+/* Notes takes the whole row. Repeat and Until share the row below it. */
+.dialog label.notesField {
   grid-column: 1 / -1;
 }
 
-.dialog label:last-of-type input {
+.dialog label.notesField input {
   grid-column: 2 / -1;
 }
 
@@ -140,7 +141,8 @@
 }
 
 .dialog input[type='time'],
-.dialog input[placeholder='Optional'] {
+.dialog input[placeholder='Optional'],
+.dialog input[aria-label='Repeat until'] {
   border-color: var(--color-border);
 }
 

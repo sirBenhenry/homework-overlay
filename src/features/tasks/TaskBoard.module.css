@@ -53,7 +53,7 @@
 
 .board header small,
 .board li small,
-.board > section:first-child header > span {
+.headTools > span {
   color: var(--color-text-muted);
   font-size: var(--text-s);
 }
@@ -178,7 +178,7 @@
   font-size: var(--text-m);
 }
 
-.board > section:last-child > div {
+.notes {
   display: flex;
   flex: 1;
   flex-direction: column;
@@ -199,20 +199,245 @@
   border-radius: var(--radius-s);
 }
 
-.board > section:last-child > button {
-  align-self: flex-start;
+/*
+ * The buttons at the bottom of the details (screen 08), also used by the edit
+ * form and the delete question: white with a strong outline, the main one filled.
+ */
+.actions {
+  display: flex;
   flex-shrink: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.actions button {
   height: 44px;
   padding: 0 18px;
-  border: 0;
+  border: 1px solid var(--color-border-strong);
   border-radius: var(--radius-s);
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-size: var(--text-l);
+}
+
+.actions button.primary {
   background: var(--color-text);
   color: var(--color-bg);
-  font-size: var(--text-l);
   font-weight: 500;
+}
+
+.actions button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+/* Delete stands on the far right, with the lighter outline of the wireframe. */
+.actions button.delete {
+  margin-left: auto;
+  border-color: var(--color-border);
+}
+
+/* Pushes Cancel and the button after it to the right. */
+.actions .formEnd {
+  margin-left: auto;
+}
+
+/* The delete question: `Delete "<title>"? This cannot be undone.` */
+.question {
+  min-width: 0;
+  font-size: var(--text-m);
 }
 
 .board > section:last-child > p:only-child {
   margin: auto;
   color: var(--color-text-muted);
+}
+
+/* List rows: title and subject on the left, the date on the right. */
+.board li > button:last-child {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.rowText {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.rowText > span {
+  font-size: var(--text-l);
+  font-weight: 500;
+}
+
+.rowDate {
+  flex-shrink: 0;
+  font-size: var(--text-s);
+  white-space: nowrap;
+}
+
+.board li[data-closed='true'] .rowDate {
+  color: var(--color-text-muted);
+}
+
+.board li[data-closed='true'] > button:first-child {
+  background: var(--color-text);
+  color: var(--color-bg);
+  font-size: 11px;
+}
+
+
+/* The rule above for the row's spans would make the date as big as the title. */
+.board li > button:last-child > .rowDate {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--text-s);
+  font-weight: 400;
+}
+
+/* Overdue badge, like the TODAY badge in the calendar. */
+.board .overdue {
+  padding: 2px 6px;
+  border-radius: var(--radius-xs);
+  background: var(--color-text);
+  color: var(--color-bg);
+  font-size: var(--text-xs);
+  font-weight: 600;
+}
+
+/* List heading: the hint and the search button, 8 px apart (screen 09). */
+.headTools {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.searchButton {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-s);
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+
+.searchButton[aria-pressed='true'] {
+  background: var(--color-fill-active);
+}
+
+/* The search field below the heading. */
+.search {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 6px 0 12px;
+  border: 2px solid var(--color-border-strong);
+  border-radius: 22px;
+}
+
+.search input {
+  flex: 1;
+  min-width: 0;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  font-size: var(--text-l);
+}
+
+.search button {
+  flex-shrink: 0;
+  height: 32px;
+  padding: 0 10px;
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  background: var(--color-bg);
+  font-size: var(--text-s);
+}
+
+.board .noMatch {
+  margin: 8px 4px;
+  color: var(--color-text-muted);
+  font-size: var(--text-m);
+}
+
+/* Read by screen readers, but not shown. */
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Edit form: the fields of the "New task" dialog, each with its label on the left. */
+.editForm {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 0;
+}
+
+.board .editForm h2 {
+  margin-bottom: 6px;
+  font-size: var(--text-xl);
+}
+
+.editForm label {
+  display: grid;
+  grid-template-columns: min(120px, 32%) minmax(0, 1fr);
+  align-items: center;
+  gap: 16px;
+  font-size: var(--text-m);
+}
+
+.editForm label.notesField {
+  align-items: start;
+}
+
+.editForm input,
+.editForm select,
+.editForm textarea {
+  width: 100%;
+  min-width: 0;
+  height: 40px;
+  padding: 0 12px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-s);
+  background: var(--color-bg);
+  font-size: var(--text-l);
+}
+
+/* Optional fields have the lighter outline, as in the "New task" dialog. */
+.editForm input[type='time'],
+.editForm input[aria-label='Repeat until'],
+.editForm textarea {
+  border-color: var(--color-border);
+}
+
+.editForm textarea {
+  /* rows="4" in the markup gives at least 4 lines. */
+  height: auto;
+  padding: 8px 12px;
+  resize: vertical;
+}
+
+.editForm .actions {
+  justify-content: flex-end;
+  margin-top: auto;
+  padding-top: 10px;
 }
