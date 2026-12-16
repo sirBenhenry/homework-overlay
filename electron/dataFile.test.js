@@ -41,10 +41,16 @@ describe('loadDataFile', () => {
     expect(result.status).toBe('broken')
     expect(result.writable).toBe(true)
     expect(Object.keys(result.data)).toEqual([])
-    expect(fs.existsSync(dataPath())).toBe(false)
     const broken = path.join(dir, 'data.broken-2026-12-16T09-05-07.json')
     expect(result.brokenPath).toBe(broken)
     expect(fs.readFileSync(broken, 'utf8')).toBe('rubbish {')
+  })
+
+  it('puts an empty file in place of a broken one, so the next start is not a first start', () => {
+    fs.writeFileSync(dataPath(), 'rubbish {')
+    loadDataFile(dir)
+    expect(JSON.parse(fs.readFileSync(dataPath(), 'utf8'))).toEqual({})
+    expect(loadDataFile(dir).status).toBe('ok')
   })
 
   it('treats JSON that is not an object of strings as broken', () => {
@@ -52,7 +58,7 @@ describe('loadDataFile', () => {
       fs.writeFileSync(dataPath(), content)
       const result = loadDataFile(dir)
       expect(result.status, content).toBe('broken')
-      expect(fs.existsSync(dataPath())).toBe(false)
+      expect(result.brokenPath).toBeDefined()
     }
     // Five broken files, none overwritten by another.
     expect(fs.readdirSync(dir).filter((name) => name.startsWith('data.broken-'))).toHaveLength(5)

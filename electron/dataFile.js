@@ -77,6 +77,13 @@ export function loadDataFile(dir, now = new Date()) {
   } catch (error) {
     return { status: 'broken', data: toRecord({}), writable: false, error }
   }
+  // An empty file in its place at once: otherwise the next start would find no file
+  // and take sprint 1's localStorage data over again.
+  try {
+    writeDataFile(dir, {})
+  } catch {
+    // Written with the next change instead.
+  }
   return { status: 'broken', data: toRecord({}), writable: true, brokenPath }
 }
 
