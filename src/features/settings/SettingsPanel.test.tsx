@@ -33,7 +33,8 @@ function renderPanel(
 it('shows the formatted shortcut and Off when startWithComputer is false', () => {
   renderPanel()
   expect(screen.getByText('Ctrl + Shift + H')).toBeInTheDocument()
-  expect(screen.getByText('Off')).toBeInTheDocument()
+  expect(screen.getByRole('checkbox')).not.toBeChecked()
+  expect(screen.getByText('Off', { selector: 'label' })).toBeInTheDocument()
 })
 
 it('records Ctrl+Shift+K after Change and calls onChange with the stored form', async () => {
@@ -82,7 +83,7 @@ it('asks before reset; Reset calls onReset and Cancel does not', async () => {
 
   await user.click(screen.getByRole('button', { name: 'Reset settings' }))
   expect(
-    screen.getByText('Reset the shortcut and "Start with computer" to their defaults?'),
+    screen.getByText('Reset the shortcut, "Start with computer" and reminders to their defaults?'),
   ).toBeInTheDocument()
 
   await user.click(screen.getByRole('button', { name: 'Cancel' }))
@@ -95,14 +96,35 @@ it('asks before reset; Reset calls onReset and Cancel does not', async () => {
   expect(screen.getByRole('button', { name: 'Reset settings' })).toBeInTheDocument()
 })
 
-it('shows School and Abbreviations only when their props are passed', () => {
+it('always shows School and conditionally shows optional features', () => {
   const { unmount } = render(
-    <SettingsPanel settings={DEFAULT_SETTINGS} onChange={vi.fn()} onReset={vi.fn()} />,
+    <SettingsPanel
+      settings={DEFAULT_SETTINGS}
+      onChange={vi.fn()}
+      onReset={vi.fn()}
+    />
   )
-  expect(screen.queryByRole('region', { name: 'School' })).toBeNull()
-  expect(screen.queryByRole('region', { name: 'Abbreviations' })).toBeNull()
+
+  // Reminders must be available without a timetable editor.
+  expect(screen.getByRole('region', {
+    name: 'School',
+  })).toBeInTheDocument()
+
+  expect(screen.getByRole('combobox', {
+    name: 'Reminder time',
+  })).toBeInTheDocument()
+
+  expect(screen.queryByRole('button', {
+    name: 'Edit timetable',
+  })).toBeNull()
+
+  expect(screen.queryByRole('region', {
+    name: 'Abbreviations',
+  })).toBeNull()
+
   unmount()
 
+  // Optional features appear when their props are provided.
   render(
     <SettingsPanel
       settings={DEFAULT_SETTINGS}
@@ -110,9 +132,59 @@ it('shows School and Abbreviations only when their props are passed', () => {
       onReset={vi.fn()}
       onEditTimetable={vi.fn()}
       abbreviations={<span>Abbreviation editor</span>}
-    />,
+    />
   )
-  expect(screen.getByRole('region', { name: 'School' })).toBeInTheDocument()
-  expect(screen.getByRole('region', { name: 'Abbreviations' })).toBeInTheDocument()
+
+  expect(screen.getByRole('region', {
+    name: 'School',
+  })).toBeInTheDocument()
+
+  expect(screen.getByRole('button', {
+    name: 'Edit timetable',
+  })).toBeInTheDocument()
+
+  expect(screen.getByRole('region', {
+    name: 'Abbreviations',
+  })).toBeInTheDocument()
+
   expect(screen.getByText('Abbreviation editor')).toBeInTheDocument()
+})
+
+it('changes reminder preferences through the dropdown', async () => {
+  const { user, onChange } = renderPanel()
+
+  const select = screen.getByRole('combobox', {
+    name: 'Reminder time',
+  })
+
+  // Evening reminders are enabled by default.
+  expect(select).toHaveValue('dayBefore')
+
+  await user.selectOptions(select, 'morning')
+
+  expect(onChange).toHaveBeenCalledWith({
+    reminders: 'morning',
+  })
+
+  await user.selectOptions(select, 'off')
+
+  expect(onChange).toHaveBeenCalledWith({
+    reminders: 'off',
+  })
+})
+
+it('shows a warning when the shortcut is refused', () => {
+  // Simulate the operating system rejecting the shortcut.
+  render(
+    <SettingsPanel
+      settings={DEFAULT_SETTINGS}
+      onChange={vi.fn()}
+      onReset={vi.fn()}
+      shortcutRefused={true}
+    />
+  )
+
+  expect(screen.getByRole('alert')).toHaveTextContent(
+    'This key combination is used by another program. Pick another one.'
+  )
 })

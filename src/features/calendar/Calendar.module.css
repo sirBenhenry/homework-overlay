@@ -31,10 +31,109 @@
 }
 
 .range {
-  margin: 0 4px;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  height: 40px;
+  padding: 0 12px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-s);
+  background: var(--color-bg);
   font-size: var(--text-title);
   font-weight: 600;
   white-space: nowrap;
+  cursor: pointer;
+}
+
+.range > span {
+  font-size: 16px;
+}
+
+/* Anchor the popup to the toolbar so opening it does not move the week grid. */
+.toolbar {
+  position: relative;
+}
+
+.toolbar > [role='dialog'] {
+  position: absolute;
+  z-index: 2;
+  top: 48px;
+  left: clamp(0px, calc(100% - 400px), 96px);
+  display: grid;
+  gap: 12px;
+  width: min(400px, 100%);
+  padding: 16px;
+  border: 2px solid var(--color-border-strong);
+  border-radius: var(--radius-m);
+  background: var(--color-bg);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 16%);
+}
+
+.toolbar > [role='dialog'] header,
+.toolbar > [role='dialog'] footer,
+.toolbar [aria-label='Year'] {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.toolbar > [role='dialog'] strong {
+  font-size: var(--text-l);
+  font-weight: 600;
+}
+
+.toolbar > [role='dialog'] button {
+  height: 32px;
+  padding: 0 8px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-chip);
+  background: var(--color-bg);
+  cursor: pointer;
+}
+
+.toolbar [aria-label='Year'] button {
+  width: 32px;
+}
+
+.toolbar [aria-label='Month'] {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.toolbar [aria-label='Month'] button[aria-pressed='true'] {
+  background: var(--color-text);
+  color: var(--color-bg);
+}
+
+.toolbar [aria-label='Day'] {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+  align-items: center;
+  padding-top: 12px;
+  border-top: 1px solid var(--color-line);
+  text-align: center;
+}
+
+.toolbar [aria-label='Day'] > span,
+.toolbar > [role='dialog'] small {
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+}
+
+.toolbar [aria-label='Day'] > span {
+  font-weight: 600;
+}
+
+/* The displayed range and today's date are independent highlights. */
+.toolbar [aria-label='Day'] button[data-in-range='true'] {
+  background: var(--color-fill-active);
+}
+
+.toolbar [aria-label='Day'] button[aria-current='date'] {
+  border: 2px solid var(--color-border-strong);
 }
 
 .hint {
@@ -322,4 +421,70 @@
 .noLessons {
   position: relative;
   color: var(--color-text-muted);
+}
+
+.editTimetable {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  margin-left: auto;
+  padding: 0 16px;
+  border: 2px solid var(--color-border-strong);
+  border-radius: var(--radius-s);
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-size: var(--text-l);
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.editTimetable > span {
+  font-size: 16px;
+  line-height: 1;
+}
+
+.day,
+.weekend {
+  position: relative;
+}
+
+/* Cover the whole cell with a native button while keeping its labels readable. */
+.openCell {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  cursor: pointer;
+}
+
+.openCell:focus-visible {
+  outline: 2px solid var(--color-border-strong);
+  outline-offset: -3px;
+}
+
+.backButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 12px;
+  border: 2px solid var(--color-border-strong);
+  border-radius: var(--radius-s);
+  background: var(--color-bg);
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.detailTitle {
+  margin: 0;
+  font-size: var(--text-title);
+  font-weight: 600;
 }

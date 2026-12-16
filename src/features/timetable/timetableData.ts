@@ -152,3 +152,56 @@ export function nextLessonTime(times: LessonTime[]): LessonTime {
   const latest = 23 * 60 + 59
   return { start: fromMinutes(Math.min(start, latest)), end: fromMinutes(Math.min(start + 45, latest)) }
 }
+
+/**
+ * Renames a subject and updates its room.
+ * Every lesson using the old name must also receive the new name.
+ * The original timetable stays untouched so changes can be cancelled.
+ */
+export function renameSubject(
+  timetable: TimetableData,
+  oldName: string,
+  subject: Subject
+): TimetableData {
+  return {
+    ...timetable,
+
+    // Replace the subject in the subject list.
+    subjects: timetable.subjects.map((item) =>
+      item.name === oldName ? subject : item
+    ),
+
+    // Update every matching lesson across all weekdays.
+    slots: timetable.slots.map((day) =>
+      day.map((name) =>
+        name === oldName ? subject.name : name
+      )
+    ),
+  }
+}
+
+/**
+ * Removes a subject from the timetable and clears its lessons.
+ * The original timetable stays untouched so changes can be cancelled.
+ */
+export function removeSubject(
+  timetable: TimetableData,
+  name: string
+): TimetableData {
+  return {
+    ...timetable,
+
+    // Keep all subjects except the one being removed.
+    subjects: timetable.subjects.filter((subject) =>
+      subject.name !== name
+    ),
+
+    // Clear matching slots without shifting other lessons.
+    // A null value represents an empty lesson.
+    slots: timetable.slots.map((day) =>
+      day.map((slot) =>
+        slot === name ? null : slot
+      )
+    ),
+  }
+}

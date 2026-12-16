@@ -360,3 +360,64 @@
   margin: 8px 0 4px;
   border-top: 1px solid var(--color-border);
 }
+
+/* Adjust subject rows to contain separate selection and edit buttons. */
+.subject,
+.pickedSubject {
+  padding: 0 8px 0 0;
+}
+
+/* Both buttons share the appearance of the surrounding subject row. */
+.pick,
+.edit {
+  height: 100%;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+/* Use the available space for the subject name and room. */
+.pick {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex: 1;
+  gap: 8px;
+  min-width: 0;
+  padding: 0 0 0 12px;
+}
+
+/* Keep the edit action visually secondary. */
+.edit {
+  padding: 0 4px;
+  color: var(--color-text-muted);
+  font-size: var(--text-s);
+}
+
+/* Show Edit on hover, keyboard focus or subject selection.
+   Keep it visible on devices without hover support. */
+@media (hover: hover) {
+  .subject:not(:hover):not(:focus-within) .edit {
+    opacity: 0;
+  }
+}
+
+/* Prevent long room names from pushing the Edit button outside the row. */
+.subjectRoom {
+  max-width: 45%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Allow confirmation messages to wrap inside the sidebar. */
+.question {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+/* Fit Save, Remove and Cancel into the narrow subject panel. */
+.formButtons > * {
+  flex: 1 1 0;
+  padding-inline: 4px;
+}

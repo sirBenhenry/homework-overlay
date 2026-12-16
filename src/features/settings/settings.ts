@@ -1,14 +1,25 @@
-/** The key combination and start-up choice the user can change on the Settings page. */
+/** User preferences for the overlay and task reminders. */
 export interface Settings {
-  /** The key combination that opens and closes the overlay, in Electron's accelerator form, e.g. 'Control+Shift+H'. */
+  /** Keyboard shortcut used to open and close the overlay. */
   shortcut: string
-  /** Start the overlay in the background when the user logs in. */
+
+  /** Start the overlay when the user logs in. */
   startWithComputer: boolean
+
+  /**
+   * Determines when task reminders are sent.
+   * dayBefore: 18:00 on the previous day.
+   * morning: 07:00 on the due date.
+   * off: Disable all reminders.
+   */
+  reminders: 'dayBefore' | 'morning' | 'off'
 }
 
+/** Default preferences for new users and after resetting settings. */
 export const DEFAULT_SETTINGS: Settings = {
   shortcut: 'Control+Shift+H',
   startWithComputer: false,
+  reminders: 'dayBefore',
 }
 
 /** Where settings are kept. Only this key is touched by reset — tasks and the rest stay. */
@@ -84,18 +95,35 @@ export function shortcutFromKeyboardEvent(event: KeyboardEvent): string | null {
 }
 
 /**
- * Reads settings from parsed JSON. Missing or bad fields fall back to the default for
- * that field only, so a setting added later does not wipe the ones already stored.
+ * Reads settings from stored JSON and validates each field.
+ * Missing or invalid values fall back to their individual defaults.
+ * This keeps settings from older app versions compatible.
  */
 export function settingsFromUnknown(data: unknown): Settings {
-  if (typeof data !== 'object' || data === null) return { ...DEFAULT_SETTINGS }
+  if (typeof data !== 'object' || data === null) {
+    return { ...DEFAULT_SETTINGS }
+  }
 
   const record = data as Record<string, unknown>
+
   return {
-    shortcut: isValidShortcut(record.shortcut) ? record.shortcut : DEFAULT_SETTINGS.shortcut,
+    // Only accept supported keyboard shortcuts.
+    shortcut: isValidShortcut(record.shortcut)
+      ? record.shortcut
+      : DEFAULT_SETTINGS.shortcut,
+
+    // Ignore invalid startup preferences.
     startWithComputer:
       typeof record.startWithComputer === 'boolean'
         ? record.startWithComputer
         : DEFAULT_SETTINGS.startWithComputer,
+
+    // Older settings may not contain a reminder preference.
+    reminders:
+      record.reminders === 'dayBefore' ||
+      record.reminders === 'morning' ||
+      record.reminders === 'off'
+        ? record.reminders
+        : DEFAULT_SETTINGS.reminders,
   }
 }
